@@ -7,9 +7,9 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1">
 
-    <title>Page Title | XAI Research</title>
+    <title>Page title | XAI Research</title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -17,177 +17,266 @@
 
 <body>
 
-    <!-- Common Navigation Bar -->
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
 
-    <nav class="navbar">
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
 
-        <a href="index.html" class="logo">
-            ◈ XAI Research
+    <!-- Common Sidebar -->
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
         </a>
 
-        <ul class="nav-links">
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
 
-            <li><a href="index.html">Home</a></li>
-            <li><a href="lime.html">LIME</a></li>
-            <li><a href="shap.html">SHAP</a></li>
-            <li><a href="gradcam.html">Grad-CAM</a></li>
-            <li><a href="papers.html">Papers</a></li>
-            <li><a href="evaluation.html">Evaluation</a></li>
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="resources.html">Resources</a></li>
-            <li><a href="research-gaps.html">Research Gaps</a></li>
-            <li><a href="about.html">About</a></li>
+        <nav aria-label="Main navigation">
 
-        </ul>
+            <a href="index.html">
+                Overview
+            </a>
 
-    </nav>
+            <details open>
 
-    <main>
+                <summary>Explanation Methods</summary>
 
-        <!-- Page Heading -->
+                <a href="lime.html">LIME</a>
+                <a href="shap.html">SHAP</a>
+                <a href="gradcam.html">Grad-CAM</a>
 
-        <header class="hero">
+            </details>
 
-            <span class="eyebrow">
-                CSE 6324 | Trustworthy AI
-            </span>
+            <p class="nav-label">Research</p>
 
-            <h1>Page Heading</h1>
+            <a href="papers.html">
+                Research Papers
+            </a>
 
-            <h2>Page Subtitle</h2>
+            <a href="evaluation.html">
+                Evaluation Metrics
+            </a>
 
-            <p>
-                Add a short introduction to
-                the page here.
+            <a href="comparison.html">
+                Comparative Analysis
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
             </p>
+
+            <details>
+
+                <summary>Resources</summary>
+
+                <a href="resources.html#software">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks">
+                    Benchmarks
+                </a>
+
+            </details>
+
+            <a href="about.html">
+                About the Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+            Literature survey
+            <br>
+            Fall 2026 · CSE 6324
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+                ☰ Menu
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
 
         </header>
 
-        <div class="container">
+        <main id="main" class="container">
 
-            <!-- Introduction -->
+            <!-- Change title and introduction
+                 for each individual page -->
 
-            <section class="content-box">
+            <header class="article-header">
 
-                <h2>Introduction</h2>
+                <p class="breadcrumb">
 
-                <p>
-                    Add your introduction here.
+                    <a href="index.html">
+                        Overview
+                    </a>
+
+                    / Page title
+
                 </p>
 
-            </section>
+                <h1>Page title</h1>
 
-            <!-- Main Content -->
-
-            <section>
-
-                <h2 class="section-title">
-                    Main Concepts
-                </h2>
-
-                <div class="card-grid">
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Concept 01
-                        </div>
-
-                        <h3>First Concept</h3>
-
-                        <p>
-                            Add your explanation here.
-                        </p>
-
-                    </article>
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Concept 02
-                        </div>
-
-                        <h3>Second Concept</h3>
-
-                        <p>
-                            Add your explanation here.
-                        </p>
-
-                    </article>
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Concept 03
-                        </div>
-
-                        <h3>Third Concept</h3>
-
-                        <p>
-                            Add your explanation here.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-            <!-- Detailed Explanation -->
-
-            <section class="content-box">
-
-                <h2>Detailed Explanation</h2>
-
-                <p>
-                    Add your technical content,
-                    examples and illustrations here.
+                <p class="lead">
+                    A short introduction to the topic.
                 </p>
 
-            </section>
+            </header>
 
-            <!-- References -->
+            <div class="article-layout">
 
-            <section class="content-box">
+                <article class="article-body">
 
-                <h2>Research References</h2>
+                    <section id="overview">
 
-                <p>
-                    Add verified research paper
-                    citations and links here.
-                </p>
+                        <h2>Overview</h2>
 
-            </section>
+                        <p>
+                            Introduce the topic in your
+                            own words and cite the
+                            relevant paper.
+                        </p>
 
-            <a href="index.html" class="btn">
-                ← Back to Home
-            </a>
+                    </section>
 
-        </div>
+                    <section id="technical">
 
-    </main>
+                        <h2>Technical approach</h2>
 
-    <!-- Common Footer -->
+                        <p>
+                            Explain the method and
+                            its assumptions.
+                        </p>
 
-    <footer>
+                        <!-- Add figures, equations
+                             and technical diagrams here.
+                             Include captions and sources. -->
 
-        <p>
-            Evaluating Explainable AI Methods
-        </p>
+                    </section>
 
-        <p>
-            CSE 6324 | Trustworthy AI
-        </p>
+                    <section id="findings">
 
-        <p>
-            Academic Literature Survey Project
-        </p>
+                        <h2>Research findings</h2>
 
-        <a href="about.html" class="card-link">
-            Team Contributions and AI Disclosure
-        </a>
+                        <p>
+                            Summarize published findings
+                            and their evaluation conditions.
+                        </p>
 
-    </footer>
+                    </section>
+
+                    <section id="limitations">
+
+                        <h2>Limitations</h2>
+
+                        <p>
+                            Explain where the method
+                            may fail and why.
+                        </p>
+
+                    </section>
+
+                    <section id="references">
+
+                        <h2>References</h2>
+
+                        <ol class="references">
+
+                            <li>
+                                Add authors, title, venue,
+                                year and verified publication
+                                link.
+                            </li>
+
+                        </ol>
+
+                    </section>
+
+                    <div class="page-navigation">
+
+                        <a class="btn btn-secondary"
+                           href="index.html">
+                            ← Overview
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Right-side section navigation -->
+
+                <nav class="toc"
+                     aria-label="On this page">
+
+                    <strong>On this page</strong>
+
+                    <a href="#overview">
+                        Overview
+                    </a>
+
+                    <a href="#technical">
+                        Technical approach
+                    </a>
+
+                    <a href="#findings">
+                        Research findings
+                    </a>
+
+                    <a href="#limitations">
+                        Limitations
+                    </a>
+
+                    <a href="#references">
+                        References
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                <a href="about.html">
+                    Team contributions and AI disclosure
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
 

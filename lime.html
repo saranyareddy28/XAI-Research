@@ -1,0 +1,1503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>LIME | XAI Research</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
+        </a>
+
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Overview</a>
+
+            <details open>
+
+                <summary>Explanation Methods</summary>
+
+                <a href="lime.html"
+                   aria-current="page">LIME</a>
+
+                <a href="shap.html">SHAP</a>
+                <a href="gradcam.html">Grad-CAM</a>
+
+            </details>
+
+            <p class="nav-label">Research</p>
+
+            <a href="papers.html">
+                Research Papers
+            </a>
+
+            <a href="evaluation.html">
+                Evaluation Metrics
+            </a>
+
+            <a href="comparison.html">
+                Comparative Analysis
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
+            </p>
+
+            <details>
+
+                <summary>Resources</summary>
+
+                <a href="resources.html#software">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks">
+                    Benchmarks
+                </a>
+
+            </details>
+
+            <a href="about.html">
+                About the Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+            Literature survey
+            <br>
+            Fall 2026 · CSE 6324
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+                ☰ Menu
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
+
+        </header>
+
+        <main id="main" class="container">
+
+            <header class="article-header">
+
+                <p class="breadcrumb">
+
+                    <a href="index.html">Overview</a>
+
+                    / Methods / LIME
+
+                </p>
+
+                <h1>LIME</h1>
+
+                <p class="lead">
+                    Local Interpretable
+                    Model-Agnostic Explanations
+                </p>
+
+                <p class="muted">
+                    Ribeiro, Singh and Guestrin · KDD 2016
+                </p>
+
+            </header>
+
+            <div class="article-layout">
+
+                <article class="article-body">
+
+                    <!-- Introduction -->
+
+                    <section id="overview">
+
+                        <h2>What does LIME explain?</h2>
+
+                        <p>
+                            LIME explains a single prediction
+                            by approximating the behavior of
+                            a complex model near the input
+                            of interest.
+                        </p>
+
+                        <p>
+                            Instead of inspecting the model's
+                            internal parameters, it queries
+                            the model on modified inputs and
+                            fits an interpretable local model
+                            to those predictions.
+
+                            <a href="#ref1">[1]</a>
+                        </p>
+
+                        <p>
+                            For example, a text classifier
+                            may label a review as positive.
+                            Removing selected words and
+                            observing how the predicted score
+                            changes can help a local surrogate
+                            identify words associated with
+                            that prediction.
+                        </p>
+
+                        <!-- Local Approximation Diagram -->
+
+                        <figure class="figure">
+
+                            <svg viewBox="0 0 500 235"
+                                 role="img"
+                                 aria-labelledby="boundary-title">
+
+                                <title id="boundary-title">
+                                    A nonlinear decision boundary
+                                    with a local linear approximation
+                                    around a selected input
+                                </title>
+
+                                <rect width="500"
+                                      height="235"
+                                      rx="5"
+                                      fill="#ffffff"/>
+
+                                <!-- Class regions -->
+
+                                <path
+                                    d="M12 157
+                                       Q80 20 160 105
+                                       T330 82
+                                       T488 25
+                                       L488 8H12Z"
+                                    fill="#e1ebe1"/>
+
+                                <path
+                                    d="M12 157
+                                       Q80 20 160 105
+                                       T330 82
+                                       T488 25
+                                       V195H12Z"
+                                    fill="#f0dfd7"/>
+
+                                <!-- Nonlinear boundary -->
+
+                                <path
+                                    d="M12 157
+                                       Q80 20 160 105
+                                       T330 82
+                                       T488 25"
+                                    stroke="#746659"
+                                    stroke-width="2.5"
+                                    fill="none"/>
+
+                                <!-- Local neighborhood -->
+
+                                <circle cx="265"
+                                        cy="118"
+                                        r="65"
+                                        fill="none"
+                                        stroke="#8b6b50"
+                                        stroke-dasharray="5 4"
+                                        stroke-width="2"/>
+
+                                <!-- Positive samples -->
+
+                                <g fill="#65836c">
+
+                                    <circle cx="230"
+                                            cy="79" r="5"/>
+
+                                    <circle cx="266"
+                                            cy="75" r="5"/>
+
+                                    <circle cx="291"
+                                            cy="86" r="5"/>
+
+                                    <circle cx="312"
+                                            cy="69" r="5"/>
+
+                                </g>
+
+                                <!-- Negative samples -->
+
+                                <g fill="#b26c59">
+
+                                    <circle cx="231"
+                                            cy="144" r="5"/>
+
+                                    <circle cx="261"
+                                            cy="154" r="5"/>
+
+                                    <circle cx="287"
+                                            cy="151" r="5"/>
+
+                                    <circle cx="310"
+                                            cy="135" r="5"/>
+
+                                </g>
+
+                                <!-- Local approximation -->
+
+                                <line x1="205"
+                                      y1="145"
+                                      x2="325"
+                                      y2="91"
+                                      stroke="#76543b"
+                                      stroke-width="3"
+                                      stroke-dasharray="8 5"/>
+
+                                <!-- Selected input -->
+
+                                <circle cx="265"
+                                        cy="118"
+                                        r="7"
+                                        fill="#c59439"
+                                        stroke="#ffffff"
+                                        stroke-width="2"/>
+
+                                <!-- Diagram labels -->
+
+                                <g font-family="system-ui"
+                                   font-size="11"
+                                   fill="#51443a">
+
+                                    <text x="20" y="20">
+                                        Nonlinear boundary
+                                    </text>
+
+                                    <text x="20" y="218">
+                                        ● Selected input (gold)
+                                    </text>
+
+                                    <text x="250" y="218">
+                                        – – Local approximation
+                                    </text>
+
+                                </g>
+
+                            </svg>
+
+                            <figcaption>
+                                Figure 1. Original conceptual
+                                diagram of local approximation,
+                                inspired by the LIME framework [1].
+                                The curves and points are illustrative,
+                                not measured results.
+                            </figcaption>
+
+                        </figure>
+
+                        <p>
+                            For additional research illustrations,
+                            refer to the original
+
+                            <a href="https://arxiv.org/abs/1602.04938"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                LIME paper
+                            </a>.
+
+                            We link to the source rather than
+                            reproduce its artwork.
+                        </p>
+
+                    </section>
+
+                    <!-- Algorithm -->
+
+                    <section id="workflow">
+
+                        <h2>How the algorithm works</h2>
+
+                        <ol>
+
+                            <li>
+                                Select an instance and a
+                                target model output.
+                            </li>
+
+                            <li>
+                                Generate perturbed inputs
+                                using an interpretable
+                                representation, such as word
+                                presence or image superpixels.
+                            </li>
+
+                            <li>
+                                Query the original model
+                                to obtain its predictions.
+                            </li>
+
+                            <li>
+                                Weight the samples according
+                                to their proximity to the
+                                selected input.
+                            </li>
+
+                            <li>
+                                Fit a simple surrogate,
+                                controlling its complexity.
+                            </li>
+
+                            <li>
+                                Present the local explanation
+                                and check how well it
+                                approximates the model.
+                            </li>
+
+                        </ol>
+
+                    </section>
+
+                    <!-- Mathematical Formulation -->
+
+                    <section id="math">
+
+                        <h2>Mathematical formulation</h2>
+
+                        <p>
+                            The LIME objective balances
+                            local prediction error with the
+                            complexity of the explanation.
+
+                            <a href="#ref1">[1]</a>
+                        </p>
+
+                        <div class="formula">
+
+                            ξ(x) = arg min<sub>g ∈ G</sub>
+
+                            [ L(f, g, π<sub>x</sub>) + Ω(g) ]
+
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Meaning</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>x, f</td>
+
+                                        <td>
+                                            Selected input
+                                            and original model
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>g, G</td>
+
+                                        <td>
+                                            Surrogate and family
+                                            of interpretable models
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>π<sub>x</sub></td>
+
+                                        <td>
+                                            Neighborhood
+                                            weighting function
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>L</td>
+
+                                        <td>
+                                            Local approximation loss
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Ω(g)</td>
+
+                                        <td>
+                                            Penalty for
+                                            explanation complexity
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+                            One possible loss is the weighted
+                            squared difference between the
+                            original prediction f(z) and the
+                            surrogate prediction g(z′), where
+                            z′ is the interpretable representation
+                            of perturbed input z.
+                        </p>
+
+                        <div class="formula">
+
+                            L = Σ<sub>z</sub>
+                            w(z) [f(z) − g(z′)]²
+
+                            <br>
+
+                            w(z) = exp(−d(x,z)² / σ²)
+
+                        </div>
+
+                        <p>
+                            The kernel width σ controls how
+                            quickly the importance of samples
+                            decreases with distance. A smaller
+                            width emphasizes a narrower
+                            neighborhood.
+                        </p>
+
+                    </section>
+
+                    <!-- Interactive Demonstration -->
+
+                    <section id="demo">
+
+                        <h2>Try a local surrogate</h2>
+
+                        <p>
+                            This small example uses a synthetic
+                            exam-score classifier. Choose a
+                            student profile, then see how a
+                            weighted linear regression
+                            approximates its nonlinear
+                            prediction function nearby.
+                        </p>
+
+                        <div class="content-box">
+
+                            <div class="demo-grid">
+
+                                <!-- Input controls -->
+
+                                <div>
+
+                                    <h3>Selected input</h3>
+
+                                    <div class="slider-row">
+
+                                        <label for="hours">
+
+                                            Study hours
+
+                                            <output id="hours-out">
+                                                6
+                                            </output>
+
+                                        </label>
+
+                                        <input id="hours"
+                                               type="range"
+                                               min="0"
+                                               max="10"
+                                               step="1"
+                                               value="6">
+
+                                    </div>
+
+                                    <div class="slider-row">
+
+                                        <label for="attendance">
+
+                                            Attendance
+
+                                            <output id="attendance-out">
+                                                80%
+                                            </output>
+
+                                        </label>
+
+                                        <input id="attendance"
+                                               type="range"
+                                               min="0"
+                                               max="100"
+                                               step="5"
+                                               value="80">
+
+                                    </div>
+
+                                    <div class="slider-row">
+
+                                        <label for="width">
+
+                                            Kernel width
+
+                                            <output id="width-out">
+                                                0.30
+                                            </output>
+
+                                        </label>
+
+                                        <input id="width"
+                                               type="range"
+                                               min="0.15"
+                                               max="0.65"
+                                               step="0.05"
+                                               value="0.30">
+
+                                    </div>
+
+                                    <button type="button"
+                                            class="btn btn-secondary"
+                                            id="reset">
+
+                                        Reset example
+
+                                    </button>
+
+                                </div>
+
+                                <!-- Model Results -->
+
+                                <div aria-live="polite">
+
+                                    <h3>Model prediction</h3>
+
+                                    <div class="metric"
+                                         id="prediction">
+
+                                        —
+
+                                    </div>
+
+                                    <p class="muted">
+
+                                        Local surrogate at
+                                        selected input:
+
+                                        <strong id="surrogate">
+                                            —
+                                        </strong>
+
+                                    </p>
+
+                                    <p class="muted">
+
+                                        Weighted training RMSE:
+
+                                        <strong id="rmse">
+                                            —
+                                        </strong>
+
+                                    </p>
+
+                                    <p class="muted">
+                                        Samples: 121 grid points
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Feature Contribution Chart -->
+
+                            <h3>Fitted local slopes</h3>
+
+                            <p class="muted">
+
+                                Approximate probability change
+                                in percentage points per
+                                +1 study hour or
+                                +10 attendance points.
+
+                                These are slopes,
+                                not causal effects.
+
+                            </p>
+
+                            <div class="coef-row">
+
+                                <div class="coef-label">
+
+                                    <span>Study hours</span>
+
+                                    <strong id="coef-hours">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="coef-track">
+
+                                    <div id="bar-hours"
+                                         class="coef-bar">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="coef-row">
+
+                                <div class="coef-label">
+
+                                    <span>Attendance</span>
+
+                                    <strong id="coef-attendance">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="coef-track">
+
+                                    <div id="bar-attendance"
+                                         class="coef-bar">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <p class="muted"
+                               style="font-size: 0.8rem;">
+
+                                Bars share a scale within
+                                the current fit.
+                                Zero is in the center.
+
+                            </p>
+
+                        </div>
+
+                        <noscript>
+
+                            <p class="note">
+
+                                Enable JavaScript to use
+                                this teaching demonstration.
+
+                            </p>
+
+                        </noscript>
+
+                        <div class="note">
+
+                            This browser demo implements
+                            proximity-weighted least squares
+                            on a fixed synthetic grid, with
+                            two continuous features and no
+                            feature selection or sparsity penalty.
+
+                            It illustrates the central idea
+                            of LIME but does not execute
+                            the official LIME library.
+
+                            The displayed RMSE measures fit
+                            on the weighted sample grid,
+                            not held-out fidelity or a
+                            published experimental result.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Applications -->
+
+                    <section id="applications">
+
+                        <h2>Applications and trade-offs</h2>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Data type</th>
+
+                                        <th>
+                                            Interpretable
+                                            representation
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Tabular</td>
+
+                                        <td>
+                                            Numerical features
+                                            or categorical conditions
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Text</td>
+
+                                        <td>
+                                            Presence or absence
+                                            of words
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Images</td>
+
+                                        <td>
+                                            Visible or masked
+                                            superpixels
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="card-grid">
+
+                            <div class="glass-card">
+
+                                <h3>Strengths</h3>
+
+                                <p>
+                                    Works through prediction
+                                    access rather than internal
+                                    model parameters.
+                                </p>
+
+                                <p>
+                                    Can produce compact,
+                                    instance-specific explanations
+                                    across different data types.
+                                </p>
+
+                            </div>
+
+                            <div class="glass-card">
+
+                                <h3>Limitations</h3>
+
+                                <p>
+                                    Results depend on the
+                                    sampling process,
+                                    representation and
+                                    neighborhood width.
+                                </p>
+
+                                <p>
+                                    Repeated model queries can
+                                    be expensive, and unrealistic
+                                    perturbations can distort
+                                    the explanation.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Research Findings -->
+
+                    <section id="evaluation">
+
+                        <h2>Research findings and evaluation</h2>
+
+                        <p>
+
+                            The original paper introduces
+                            LIME and SP-LIME, which selects
+                            representative explanations
+                            to help users inspect a model
+                            more broadly.
+
+                            <a href="#ref1">[1]</a>
+
+                        </p>
+
+                        <p>
+
+                            Local surrogate quality should
+                            be examined before treating its
+                            coefficients as meaningful.
+
+                        </p>
+
+                        <p>
+
+                            Yeh et al. propose infidelity
+                            and sensitivity as complementary
+                            explanation evaluation measures.
+
+                            <a href="#ref2">[2]</a>
+
+                        </p>
+
+                        <p>
+
+                            Their analysis motivates checking
+                            both agreement with model behavior
+                            and consistency of explanations
+                            rather than assuming that a stable
+                            explanation is necessarily faithful.
+
+                        </p>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Criterion</th>
+
+                                        <th>
+                                            How to assess it
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Local fidelity</td>
+
+                                        <td>
+                                            Evaluate weighted
+                                            error or R² on separate
+                                            nearby samples.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Stability</td>
+
+                                        <td>
+                                            Repeat with different
+                                            random seeds and
+                                            compare feature rankings
+                                            or weights.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Faithfulness</td>
+
+                                        <td>
+                                            Test how changes to
+                                            attributed features
+                                            affect the model's
+                                            target score, with
+                                            realistic perturbations.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Efficiency</td>
+
+                                        <td>
+                                            Report runtime and
+                                            query count under
+                                            comparable settings.
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+
+                            For this survey, LIME is
+                            particularly relevant where
+                            model internals are unavailable.
+
+                            Its usefulness depends on whether
+                            the local neighborhood and
+                            surrogate represent the model's
+                            behavior well.
+
+                        </p>
+
+                        <p class="muted">
+
+                            This is a literature-based
+                            interpretation, not a new
+                            experimental ranking.
+
+                        </p>
+
+                        <a href="evaluation.html">
+
+                            See the evaluation framework →
+
+                        </a>
+
+                    </section>
+
+                    <!-- References -->
+
+                    <section id="references">
+
+                        <h2>References</h2>
+
+                        <ol class="references">
+
+                            <li id="ref1">
+
+                                Ribeiro, M. T., Singh, S.,
+                                &amp; Guestrin, C. (2016).
+
+                                <em>
+                                    "Why Should I Trust You?":
+                                    Explaining the Predictions
+                                    of Any Classifier.
+                                </em>
+
+                                KDD.
+
+                                <a href="https://doi.org/10.1145/2939672.2939778"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    DOI
+                                </a>
+
+                                ·
+
+                                <a href="https://arxiv.org/abs/1602.04938"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Open preprint
+                                </a>
+
+                            </li>
+
+                            <li id="ref2">
+
+                                Yeh, C.-K., Hsieh, C.-Y.,
+                                Suggala, A. S., Inouye, D. I.,
+                                &amp; Ravikumar, P. (2019).
+
+                                <em>
+                                    On the (In)fidelity and
+                                    Sensitivity of Explanations.
+                                </em>
+
+                                NeurIPS.
+
+                                <a href="https://arxiv.org/abs/1901.09392"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Open preprint
+                                </a>
+
+                            </li>
+
+                        </ol>
+
+                        <p>
+
+                            Implementation:
+
+                            <a href="https://github.com/marcotcr/lime"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                LIME source code
+
+                            </a>.
+
+                        </p>
+
+                    </section>
+
+                    <!-- Previous and Next Page -->
+
+                    <div class="page-navigation">
+
+                        <a class="btn btn-secondary"
+                           href="index.html">
+
+                            ← Overview
+
+                        </a>
+
+                        <a class="btn"
+                           href="shap.html">
+
+                            Next: SHAP →
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Section Navigation -->
+
+                <nav class="toc"
+                     aria-label="On this page">
+
+                    <strong>On this page</strong>
+
+                    <a href="#overview">
+                        Overview
+                    </a>
+
+                    <a href="#workflow">
+                        Algorithm
+                    </a>
+
+                    <a href="#math">
+                        Mathematics
+                    </a>
+
+                    <a href="#demo">
+                        Interactive example
+                    </a>
+
+                    <a href="#applications">
+                        Applications
+                    </a>
+
+                    <a href="#evaluation">
+                        Research findings
+                    </a>
+
+                    <a href="#references">
+                        References
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                <a href="about.html">
+                    Team contributions and AI disclosure
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Interactive Demonstration JavaScript -->
+
+    <script>
+
+        // Synthetic prediction function.
+        // Both input features are scaled to [0, 1].
+
+        const model = (h, a) => {
+
+            const score =
+                -4 + 5 * h + 2 * a + 2 * h * a;
+
+            return 1 / (1 + Math.exp(-score));
+
+        };
+
+        const byId = id =>
+            document.getElementById(id);
+
+
+        // Solve a 3-by-3 weighted normal equation
+        // using Gaussian elimination with pivoting.
+
+        function solve(A, b) {
+
+            const m = A.map(
+                (row, i) => [...row, b[i]]
+            );
+
+            for (let i = 0; i < 3; i++) {
+
+                let p = i;
+
+                for (let j = i + 1; j < 3; j++) {
+
+                    if (
+                        Math.abs(m[j][i]) >
+                        Math.abs(m[p][i])
+                    ) {
+                        p = j;
+                    }
+
+                }
+
+                [m[i], m[p]] = [m[p], m[i]];
+
+                const d = m[i][i];
+
+                if (Math.abs(d) < 1e-12) {
+
+                    throw Error("Singular fit");
+
+                }
+
+                for (let k = i; k < 4; k++) {
+
+                    m[i][k] /= d;
+
+                }
+
+                for (let j = 0; j < 3; j++) {
+
+                    if (j !== i) {
+
+                        const q = m[j][i];
+
+                        for (let k = i; k < 4; k++) {
+
+                            m[j][k] -= q * m[i][k];
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            return m.map(row => row[3]);
+
+        }
+
+
+        // Update the local explanation.
+
+        function update() {
+
+            const hours =
+                Number(byId("hours").value);
+
+            const attendance =
+                Number(byId("attendance").value);
+
+            const sigma =
+                Number(byId("width").value);
+
+            const h = hours / 10;
+
+            const a = attendance / 100;
+
+
+            // Display input values.
+
+            byId("hours-out").textContent =
+                hours;
+
+            byId("attendance-out").textContent =
+                attendance + "%";
+
+            byId("width-out").textContent =
+                sigma.toFixed(2);
+
+
+            // Initialize regression matrices.
+
+            const A = Array.from(
+                { length: 3 },
+                () => [0, 0, 0]
+            );
+
+            const b = [0, 0, 0];
+
+            const samples = [];
+
+
+            // Generate 121 samples on a fixed grid.
+            // Query the model and assign proximity weights.
+
+            for (let i = 0; i <= 10; i++) {
+
+                for (let j = 0; j <= 10; j++) {
+
+                    const u = i / 10 - h;
+
+                    const v = j / 10 - a;
+
+                    const x = [1, u, v];
+
+                    const y = model(
+                        i / 10,
+                        j / 10
+                    );
+
+                    const w = Math.exp(
+                        -(u * u + v * v) /
+                        (sigma * sigma)
+                    );
+
+                    samples.push({
+                        x,
+                        y,
+                        w
+                    });
+
+                    for (let k = 0; k < 3; k++) {
+
+                        b[k] += w * x[k] * y;
+
+                        for (let l = 0; l < 3; l++) {
+
+                            A[k][l] +=
+                                w * x[k] * x[l];
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+
+            // Fit the weighted linear surrogate.
+
+            const beta = solve(A, b);
+
+
+            // Calculate weighted training RMSE.
+
+            let error = 0;
+
+            let total = 0;
+
+            for (const sample of samples) {
+
+                const g = beta.reduce(
+
+                    (sum, coefficient, i) =>
+
+                        sum +
+                        coefficient * sample.x[i],
+
+                    0
+
+                );
+
+                error += sample.w *
+                    (sample.y - g) ** 2;
+
+                total += sample.w;
+
+            }
+
+
+            // Display predictions and fit quality.
+
+            byId("prediction").textContent =
+
+                (100 * model(h, a)).toFixed(1)
+                + "%";
+
+            byId("surrogate").textContent =
+
+                (100 * beta[0]).toFixed(1)
+                + "%";
+
+            byId("rmse").textContent =
+
+                (100 * Math.sqrt(error / total))
+                    .toFixed(2)
+                + " pp";
+
+
+            // Convert coefficients into percentage
+            // points per meaningful input increment.
+
+            const values = [
+                10 * beta[1],
+                10 * beta[2]
+            ];
+
+            const max = Math.max(
+
+                ...values.map(Math.abs),
+
+                0.01
+
+            );
+
+
+            // Draw the feature slope chart.
+
+            ["hours", "attendance"].forEach(
+
+                (name, i) => {
+
+                    const v = values[i];
+
+                    byId("coef-" + name)
+                        .textContent =
+
+                            (v >= 0 ? "+" : "") +
+                            v.toFixed(2) +
+                            " pp";
+
+                    const bar =
+                        byId("bar-" + name);
+
+                    bar.className =
+
+                        "coef-bar " +
+
+                        (v >= 0
+                            ? "positive"
+                            : "negative");
+
+                    bar.style.width =
+
+                        (50 * Math.abs(v) / max)
+                        + "%";
+
+                }
+
+            );
+
+        }
+
+
+        // Connect sliders to the demonstration.
+
+        ["hours", "attendance", "width"]
+            .forEach(id => {
+
+                byId(id).addEventListener(
+                    "input",
+                    update
+                );
+
+            });
+
+
+        // Reset the selected input.
+
+        byId("reset").addEventListener(
+
+            "click",
+
+            () => {
+
+                byId("hours").value = 6;
+
+                byId("attendance").value = 80;
+
+                byId("width").value = 0.30;
+
+                update();
+
+            }
+
+        );
+
+
+        // Initialize the demonstration.
+
+        update();
+
+    </script>
+
+</body>
+
+</html>

@@ -6,181 +6,367 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1">
 
-    <title>Explainable AI Research</title>
+    <title>Overview | XAI Research</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
 
-    <nav class="navbar">
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
 
-        <a href="index.html" class="logo">
-            ◈ XAI Research
+    <!-- Sidebar -->
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
         </a>
 
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="lime.html">LIME</a></li>
-            <li><a href="shap.html">SHAP</a></li>
-            <li><a href="gradcam.html">Grad-CAM</a></li>
-            <li><a href="papers.html">Papers</a></li>
-            <li><a href="evaluation.html">Evaluation</a></li>
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="resources.html">Resources</a></li>
-            <li><a href="research-gaps.html">Research Gaps</a></li>
-            <li><a href="about.html">About</a></li>
-        </ul>
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
 
-    </nav>
+        <nav aria-label="Main navigation">
 
-    <main>
+            <a href="index.html"
+               aria-current="page">
+                Overview
+            </a>
 
-        <!-- Hero Section -->
+            <details open>
+                <summary>Explanation Methods</summary>
 
-        <header class="hero">
+                <a href="lime.html">LIME</a>
+                <a href="shap.html">SHAP</a>
+                <a href="gradcam.html">Grad-CAM</a>
+            </details>
 
-            <span class="eyebrow">
-                CSE 6324 | Trustworthy AI
-            </span>
+            <p class="nav-label">Research</p>
 
-            <h1>
-                Evaluating Explainable AI Methods
-            </h1>
+            <a href="papers.html">
+                Research Papers
+            </a>
 
-            <h2>
-                A Comparative Study of LIME,
-                SHAP, and Grad-CAM
-            </h2>
+            <a href="evaluation.html">
+                Evaluation Metrics
+            </a>
 
-            <p>
-                Understanding artificial intelligence
-                decisions through explainability,
-                evaluating explanation reliability,
-                and exploring the strengths and
-                limitations of modern XAI techniques.
+            <a href="comparison.html">
+                Comparative Analysis
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
             </p>
 
-            <a href="#methods" class="btn">
-                Explore the Methods
+            <details>
+                <summary>Resources</summary>
+
+                <a href="resources.html#software">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks">
+                    Benchmarks
+                </a>
+            </details>
+
+            <a href="about.html">
+                About the Project
             </a>
 
-            <a href="papers.html"
-               class="btn btn-secondary">
-                Research Library
-            </a>
+        </nav>
+
+        <div class="sidebar-note">
+            Literature survey
+            <br>
+            Fall 2026 · CSE 6324
+        </div>
+
+    </aside>
+
+    <!-- Main Website -->
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+                ☰ Menu
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
 
         </header>
 
-        <div class="container">
+        <main id="main" class="container">
 
-            <!-- Project Overview -->
+            <!-- Homepage Introduction -->
 
-            <section class="content-box">
+            <section class="home-hero">
 
-                <h2>About This Research</h2>
+                <div>
 
-                <p>
-                    Modern artificial intelligence models
-                    can achieve impressive predictive
-                    performance. However, their internal
-                    decision-making processes are often
-                    difficult to understand.
-                </p>
+                    <p class="eyebrow">
+                        A LITERATURE SURVEY
+                    </p>
 
-                <p>
-                    Explainable Artificial Intelligence
-                    (XAI) helps users investigate the
-                    factors influencing model predictions.
-                    Nevertheless, explanations themselves
-                    must be evaluated to determine their
-                    reliability and effectiveness.
-                </p>
+                    <h1>
+                        Evaluating Explainable AI Methods
+                    </h1>
 
-                <p>
-                    This literature survey investigates
-                    LIME, SHAP, and Grad-CAM by comparing
-                    their technical approaches, evaluation
-                    methodologies, applications, strengths,
-                    limitations, and open research challenges.
-                </p>
+                    <p class="lead">
+                        A comparative study of LIME,
+                        SHAP, and Grad-CAM
+                    </p>
+
+                    <p>
+                        AI models can make accurate
+                        predictions without making their
+                        reasoning easy to inspect. Our
+                        survey examines how three explanation
+                        methods work and how researchers
+                        evaluate the reliability of their
+                        explanations.
+                    </p>
+
+                    <a class="btn" href="#methods">
+                        Explore methods
+                    </a>
+
+                    <a class="btn btn-secondary"
+                       href="papers.html">
+                        Research papers
+                    </a>
+
+                </div>
+
+                <!-- Research Illustration -->
+
+                <figure class="hero-art">
+
+                    <svg viewBox="0 0 400 260"
+                         role="img"
+                         aria-labelledby="hero-title">
+
+                        <title id="hero-title">
+                            Conceptual pipeline from input
+                            through model to feature explanation
+                        </title>
+
+                        <rect x="1" y="1"
+                              width="398" height="258"
+                              rx="15"
+                              fill="#faf7f3"
+                              stroke="#cbb8a5"/>
+
+                        <g stroke="#c3ad97"
+                           stroke-width="1.5">
+
+                            <path
+                                d="M60 70L145 70
+                                   M60 70L145 120
+                                   M60 70L145 170
+                                   M60 120L145 70
+                                   M60 120L145 120
+                                   M60 120L145 170
+                                   M60 170L145 70
+                                   M60 170L145 120
+                                   M60 170L145 170
+                                   M145 70L220 120
+                                   M145 120L220 120
+                                   M145 170L220 120
+                                   M239 120H275"
+                                fill="none"/>
+
+                        </g>
+
+                        <g fill="#8b6b50">
+
+                            <circle cx="60" cy="70" r="9"/>
+                            <circle cx="60" cy="120" r="9"/>
+                            <circle cx="60" cy="170" r="9"/>
+
+                        </g>
+
+                        <g fill="#d6c2ae"
+                           stroke="#9c7e63">
+
+                            <circle cx="145" cy="70" r="13"/>
+                            <circle cx="145" cy="120" r="13"/>
+                            <circle cx="145" cy="170" r="13"/>
+
+                        </g>
+
+                        <circle cx="220" cy="120"
+                                r="19"
+                                fill="#76543b"/>
+
+                        <path d="M270 115L278 120L270 125"
+                              fill="none"
+                              stroke="#76543b"
+                              stroke-width="2"/>
+
+                        <g fill="#76543b">
+
+                            <rect x="289" y="75"
+                                  width="76" height="13"
+                                  rx="3"/>
+
+                            <rect x="289" y="109"
+                                  width="53" height="13"
+                                  rx="3"
+                                  opacity=".73"/>
+
+                            <rect x="289" y="143"
+                                  width="31" height="13"
+                                  rx="3"
+                                  opacity=".45"/>
+
+                        </g>
+
+                        <g fill="#695d53"
+                           font-size="12"
+                           font-family="system-ui"
+                           text-anchor="middle">
+
+                            <text x="60" y="205">
+                                Input
+                            </text>
+
+                            <text x="177" y="205">
+                                AI model
+                            </text>
+
+                            <text x="326" y="205">
+                                Explanation
+                            </text>
+
+                        </g>
+
+                    </svg>
+
+                    <figcaption>
+                        Conceptual illustration of model
+                        explanation, not an experimental result.
+                    </figcaption>
+
+                </figure>
 
             </section>
 
+            <!-- Project Statistics -->
+
+            <div class="stats">
+
+                <div>
+                    <strong>18</strong>
+                    <span>Selected research papers</span>
+                </div>
+
+                <div>
+                    <strong>3</strong>
+                    <span>Explanation methods</span>
+                </div>
+
+                <div>
+                    <strong>Literature</strong>
+                    <span>Study methodology</span>
+                </div>
+
+            </div>
+
             <!-- Explanation Methods -->
 
-            <section id="methods">
+            <section class="section-space" id="methods">
 
-                <h2 class="section-title">
-                    Explanation Methods
+                <h2>
+                    Three approaches to explainability
                 </h2>
 
                 <div class="card-grid">
 
                     <article class="glass-card">
 
-                        <div class="card-label">
-                            01 / Local Approximation
-                        </div>
+                        <span class="card-label">
+                            Local approximation
+                        </span>
 
                         <h3>LIME</h3>
 
                         <p>
-                            Local Interpretable
-                            Model-Agnostic Explanations
-                            explain individual predictions
-                            using simple local surrogate
-                            models.
+                            Fits an interpretable surrogate
+                            to explain a particular model
+                            prediction.
                         </p>
 
-                        <a href="lime.html" class="card-link">
-                            Explore LIME →
+                        <a class="card-link"
+                           href="lime.html">
+                            Read about LIME →
                         </a>
 
                     </article>
 
                     <article class="glass-card">
 
-                        <div class="card-label">
-                            02 / Feature Attribution
-                        </div>
+                        <span class="card-label">
+                            Feature attribution
+                        </span>
 
                         <h3>SHAP</h3>
 
                         <p>
-                            SHapley Additive exPlanations
-                            use cooperative game theory
-                            to estimate individual feature
-                            contributions to model predictions.
+                            Uses Shapley values to allocate
+                            a prediction difference among
+                            features.
                         </p>
 
-                        <a href="shap.html" class="card-link">
-                            Explore SHAP →
+                        <a class="card-link"
+                           href="shap.html">
+                            Read about SHAP →
                         </a>
 
                     </article>
 
                     <article class="glass-card">
 
-                        <div class="card-label">
-                            03 / Visual Localization
-                        </div>
+                        <span class="card-label">
+                            Visual localization
+                        </span>
 
                         <h3>Grad-CAM</h3>
 
                         <p>
-                            Gradient-weighted Class
-                            Activation Mapping generates
-                            visual heatmaps using neural
-                            network feature maps and gradients.
+                            Uses gradients and convolutional
+                            feature maps to highlight
+                            class-relevant regions.
                         </p>
 
-                        <a href="gradcam.html" class="card-link">
-                            Explore Grad-CAM →
+                        <a class="card-link"
+                           href="gradcam.html">
+                            Read about Grad-CAM →
                         </a>
 
                     </article>
@@ -189,209 +375,98 @@
 
             </section>
 
-            <!-- Research Areas -->
+            <!-- Research Questions -->
 
-            <section>
+            <section class="section-space">
 
-                <h2 class="section-title">
-                    Explore Our Research
-                </h2>
-
-                <div class="card-grid">
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Literature Survey
-                        </div>
-
-                        <h3>Research Library</h3>
-
-                        <p>
-                            Explore foundational papers,
-                            comparative studies, and recent
-                            developments in explainable AI.
-                        </p>
-
-                        <a href="papers.html" class="card-link">
-                            View Research Papers →
-                        </a>
-
-                    </article>
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Explanation Quality
-                        </div>
-
-                        <h3>Evaluation Metrics</h3>
-
-                        <p>
-                            Understand faithfulness,
-                            fidelity, stability, robustness,
-                            interpretability, and efficiency.
-                        </p>
-
-                        <a href="evaluation.html"
-                           class="card-link">
-                            Explore Evaluation →
-                        </a>
-
-                    </article>
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Research Synthesis
-                        </div>
-
-                        <h3>Comparative Analysis</h3>
-
-                        <p>
-                            Compare the technical foundations,
-                            applicability, strengths, and
-                            limitations of the three methods.
-                        </p>
-
-                        <a href="comparison.html"
-                           class="card-link">
-                            Compare Methods →
-                        </a>
-
-                    </article>
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Technical Resources
-                        </div>
-
-                        <h3>Tools and Datasets</h3>
-
-                        <p>
-                            Discover software libraries,
-                            public datasets, benchmarks,
-                            and evaluation frameworks.
-                        </p>
-
-                        <a href="resources.html"
-                           class="card-link">
-                            Explore Resources →
-                        </a>
-
-                    </article>
-
-                    <article class="glass-card">
-
-                        <div class="card-label">
-                            Future Directions
-                        </div>
-
-                        <h3>Research Gaps</h3>
-
-                        <p>
-                            Investigate unresolved problems
-                            in explanation reliability,
-                            scalability, stability, and
-                            standardized evaluation.
-                        </p>
-
-                        <a href="research-gaps.html"
-                           class="card-link">
-                            Explore Research Gaps →
-                        </a>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-            <!-- Research Objectives -->
-
-            <section class="content-box">
-
-                <h2>Research Objectives</h2>
+                <h2>Research questions</h2>
 
                 <ol>
+
                     <li>
-                        Understand the technical foundations
-                        of LIME, SHAP, and Grad-CAM.
+                        How do these three methods
+                        generate explanations?
                     </li>
 
                     <li>
-                        Investigate explanation quality
-                        evaluation methods.
+                        How can we assess faithfulness,
+                        stability and interpretability?
                     </li>
 
                     <li>
-                        Compare the strengths and limitations
-                        of existing explanation techniques.
+                        Which limitations matter for
+                        different models and data types?
                     </li>
 
                     <li>
-                        Identify relevant datasets,
-                        benchmarks, and software resources.
+                        What evaluation challenges
+                        remain unresolved?
                     </li>
 
-                    <li>
-                        Examine open research challenges
-                        in trustworthy explainable AI.
-                    </li>
                 </ol>
 
-            </section>
-
-            <!-- Research Scope -->
-
-            <section class="content-box">
-
-                <h2>Research Scope</h2>
-
-                <p>
-                    This project is a literature-based
-                    comparative study. Its conclusions
-                    are developed through the synthesis
-                    of published research rather than
-                    original experimental evaluation.
-                </p>
-
-                <p>
-                    No single explanation method is assumed
-                    to be universally superior. Suitability
-                    depends on the model architecture,
-                    data modality, explanation objectives,
-                    and evaluation conditions.
+                <p class="muted">
+                    This is a literature survey, not a
+                    new empirical benchmark. We compare
+                    published findings in their original
+                    evaluation contexts.
                 </p>
 
             </section>
 
-        </div>
+            <!-- Additional Research Sections -->
 
-    </main>
+            <section class="section-space">
 
-    <footer>
+                <h2>Explore the study</h2>
 
-        <p>
-            Evaluating Explainable AI Methods
-        </p>
+                <div class="research-links">
 
-        <p>
-            CSE 6324 | Trustworthy AI
-        </p>
+                    <a href="papers.html">
+                        Research library →
+                    </a>
 
-        <p>
-            Academic Literature Survey Project
-        </p>
+                    <a href="evaluation.html">
+                        Evaluation metrics →
+                    </a>
 
-        <a href="about.html" class="card-link">
-            Team Contributions and AI Disclosure
-        </a>
+                    <a href="comparison.html">
+                        Comparative analysis →
+                    </a>
 
-    </footer>
+                    <a href="research-gaps.html">
+                        Open research problems →
+                    </a>
+
+                    <a href="resources.html">
+                        Tools, datasets and benchmarks →
+                    </a>
+
+                    <a href="about.html">
+                        Project methodology and
+                        contributions →
+                    </a>
+
+                </div>
+
+            </section>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                <a href="about.html">
+                    Team contributions and AI disclosure
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
 
 </html>
-sss
