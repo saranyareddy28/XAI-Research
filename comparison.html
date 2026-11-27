@@ -1237,6 +1237,923 @@
 
                     <!-- Evaluation comparison -->
 
+<!-- Published Quantitative Comparison -->
+
+<section id="quantitative">
+
+    <h2>Published quantitative comparison</h2>
+
+    <p>
+        This interactive comparison presents published
+        experimental results from Skliarov et al. (2025).
+
+        The original study evaluated six explanation
+        techniques using three image datasets and
+        three convolutional neural network architectures.
+    </p>
+
+    <p>
+        Here, we focus on LIME, SHAP and Grad-CAM
+        across three evaluation criteria:
+        fidelity, stability and computational time.
+    </p>
+
+    <style>
+
+        .quant-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .quant-control label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .quant-control select {
+            width: 100%;
+            padding: 10px;
+            color: var(--ink);
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+        }
+
+        .quant-chart {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 22px;
+            margin: 20px 0;
+            background: white;
+        }
+
+        .quant-row {
+            margin: 25px 0;
+        }
+
+        .quant-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .quant-track {
+            background: #f1ebe5;
+            border-radius: 4px;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        .quant-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .quant-lime {
+            background: #b99572;
+        }
+
+        .quant-shap {
+            background: #65836c;
+        }
+
+        .quant-gradcam {
+            background: #778da4;
+        }
+
+        .quant-axis {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .quant-result {
+            padding: 18px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .quant-source {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 650px) {
+
+            .quant-controls {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+    <div class="content-box">
+
+        <h3>Explore experimental results</h3>
+
+        <div class="quant-controls">
+
+            <div class="quant-control">
+
+                <label for="quant-metric">
+                    Evaluation metric
+                </label>
+
+                <select id="quant-metric">
+
+                    <option value="fidelity">
+                        Fidelity
+                    </option>
+
+                    <option value="stability">
+                        Stability
+                    </option>
+
+                    <option value="runtime">
+                        Computational time
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="quant-control">
+
+                <label for="quant-model">
+                    Model architecture
+                </label>
+
+                <select id="quant-model">
+
+                    <option value="VGG16BN">
+                        VGG16BN
+                    </option>
+
+                    <option value="ResNet50">
+                        ResNet50
+                    </option>
+
+                    <option value="DenseNet121" selected>
+                        DenseNet121
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="quant-control">
+
+                <label for="quant-dataset">
+                    Dataset
+                </label>
+
+                <select id="quant-dataset">
+
+                    <option value="0">
+                        CIFAR-10
+                    </option>
+
+                    <option value="1">
+                        SVHN
+                    </option>
+
+                    <option value="2">
+                        Imagenette
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="quant-chart">
+
+            <h3 id="quant-chart-title">
+                Fidelity comparison
+            </h3>
+
+            <p id="quant-direction"
+               class="muted">
+                Lower values indicate higher fidelity.
+            </p>
+
+            <div class="quant-row">
+
+                <div class="quant-label">
+
+                    <span>LIME</span>
+
+                    <span id="quant-lime-value">
+                        0.000
+                    </span>
+
+                </div>
+
+                <div class="quant-track">
+
+                    <div id="quant-lime-bar"
+                         class="quant-bar quant-lime">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="quant-row">
+
+                <div class="quant-label">
+
+                    <span>SHAP</span>
+
+                    <span id="quant-shap-value">
+                        0.000
+                    </span>
+
+                </div>
+
+                <div class="quant-track">
+
+                    <div id="quant-shap-bar"
+                         class="quant-bar quant-shap">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="quant-row">
+
+                <div class="quant-label">
+
+                    <span>Grad-CAM</span>
+
+                    <span id="quant-gradcam-value">
+                        0.000
+                    </span>
+
+                </div>
+
+                <div class="quant-track">
+
+                    <div id="quant-gradcam-bar"
+                         class="quant-bar quant-gradcam">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="quant-axis">
+
+                <span>0</span>
+
+                <span id="quant-axis-max">1.0</span>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Explanation method</th>
+                        <th id="quant-table-heading">
+                            Deletion AUC
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="quant-table-body">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="quant-result"
+             aria-live="polite">
+
+            <h3>Result interpretation</h3>
+
+            <p id="quant-interpretation"></p>
+
+            <p id="quant-explanation"></p>
+
+        </div>
+
+        <p class="quant-source">
+
+            Source:
+
+            Skliarov, M., El Shawi, R.,
+            Dhaoui, C., and Ahmed, N. (2025).
+
+            A comparative evaluation of
+            explainability techniques for image data.
+
+            Scientific Reports, 15, 41898.
+
+            <span id="quant-source-table">
+                Table 2, page 9.
+            </span>
+
+            <a href="https://doi.org/10.1038/s41598-025-25839-y"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Original research paper
+
+            </a>
+
+        </p>
+
+    </div>
+
+    <h3>Experimental configurations</h3>
+
+    <p>
+        The following settings were reported
+        in Table 1 of the original publication.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Method</th>
+                    <th>Configuration</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>LIME</td>
+
+                    <td>
+                        1,000 perturbation samples,
+                        Quickshift segmentation,
+                        mean RGB region masking
+                        and Ridge regression.
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>SHAP</td>
+
+                    <td>
+                        PartitionExplainer,
+                        500 samples per explanation,
+                        blur masking and logit outputs.
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Grad-CAM</td>
+
+                    <td>
+                        Penultimate convolutional
+                        layer for VGG16BN and final
+                        convolutional layer for
+                        ResNet50 and DenseNet121.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>Analysis of published results</h3>
+
+    <h4>Fidelity</h4>
+
+    <p>
+
+        Fidelity is evaluated using deletion AUC.
+
+        Important image regions are progressively
+        removed and the resulting model prediction
+        scores are recorded.
+
+        Lower deletion AUC indicates that removing
+        the regions identified by the explanation
+        reduces model confidence more effectively
+        under this protocol.
+
+    </p>
+
+    <p>
+
+        Among our three selected methods,
+        SHAP achieves the lowest reported deletion
+        AUC in eight of the nine model-dataset
+        combinations.
+
+        Grad-CAM achieves the lowest value
+        for ResNet50 on SVHN.
+
+        These observations do not establish that
+        SHAP outperforms every explanation method.
+
+    </p>
+
+    <h4>Stability</h4>
+
+    <p>
+
+        Stability is evaluated using a
+        Lipschitz-based measurement.
+
+        Lower values indicate smaller explanation
+        changes relative to input changes.
+
+        However, an explanation that remains
+        nearly constant for different inputs
+        is not necessarily informative.
+
+    </p>
+
+    <p>
+
+        LIME achieves an unusually low stability
+        measurement of 0.461 for DenseNet121
+        on SVHN.
+
+        The authors associate this behavior
+        with limitations of the segmentation
+        process, which can produce nearly
+        constant explanation maps.
+
+        This demonstrates why stability should
+        not be interpreted independently
+        of faithfulness and explanation content.
+
+    </p>
+
+    <h4>Computational efficiency</h4>
+
+    <p>
+
+        Grad-CAM achieves the lowest runtime
+        among our three selected methods
+        in all nine reported configurations.
+
+        Grad-CAM uses internal activations
+        and gradients, whereas the evaluated
+        LIME and SHAP implementations require
+        repeated model evaluations.
+
+    </p>
+
+    <p>
+
+        For DenseNet121 on CIFAR-10,
+        the reported runtimes are:
+
+    </p>
+
+    <ul>
+
+        <li>LIME: 3.687 seconds.</li>
+
+        <li>SHAP: 2.258 seconds.</li>
+
+        <li>Grad-CAM: 0.054 seconds.</li>
+
+    </ul>
+
+    <p>
+
+        This demonstrates the computational
+        efficiency of Grad-CAM in the evaluated
+        image classification setting.
+
+        Runtime measurements depend on hardware,
+        software, implementation parameters
+        and model architecture.
+
+    </p>
+
+    <h3>Limitations of the comparison</h3>
+
+    <ul>
+
+        <li>
+            The results apply to the specific
+            models, datasets and configurations
+            used in the published study.
+        </li>
+
+        <li>
+            The deletion metric is affected by
+            the choice of image occlusion strategy.
+        </li>
+
+        <li>
+            The study uses black pixel occlusion,
+            which may affect datasets differently.
+        </li>
+
+        <li>
+            Stability alone cannot establish
+            explanation correctness.
+        </li>
+
+        <li>
+            Runtime measurements are specific
+            to the experimental environment.
+        </li>
+
+        <li>
+            Only three of the six explanation
+            techniques are displayed in this
+            interactive comparison.
+        </li>
+
+        <li>
+            The original study also evaluates
+            identity and separability, which
+            are not plotted here.
+        </li>
+
+    </ul>
+
+    <div class="note">
+
+        <strong>Research integrity:</strong>
+
+        All numerical values in this section
+        are transcribed from Tables 2, 3 and 6
+        of Skliarov et al. (2025).
+
+        The interactive graph is a visualization
+        of published measurements.
+
+        Our team has not independently reproduced
+        these experiments.
+
+    </div>
+
+    <script>
+
+        (function () {
+
+            const results = {
+
+                fidelity: {
+
+                    VGG16BN: [
+                        [0.432, 0.248, 0.503],
+                        [0.489, 0.207, 0.470],
+                        [0.113, 0.067, 0.084]
+                    ],
+
+                    ResNet50: [
+                        [0.520, 0.320, 0.327],
+                        [0.493, 0.249, 0.242],
+                        [0.130, 0.087, 0.129]
+                    ],
+
+                    DenseNet121: [
+                        [0.374, 0.227, 0.269],
+                        [0.385, 0.183, 0.204],
+                        [0.116, 0.082, 0.114]
+                    ]
+
+                },
+
+                stability: {
+
+                    VGG16BN: [
+                        [1.341, 0.797, 1.568],
+                        [1.048, 1.264, 3.031],
+                        [1.445, 0.680, 0.781]
+                    ],
+
+                    ResNet50: [
+                        [1.366, 0.817, 0.952],
+                        [1.821, 1.291, 1.170],
+                        [1.477, 0.668, 0.901]
+                    ],
+
+                    DenseNet121: [
+                        [1.626, 0.892, 0.997],
+                        [0.461, 1.346, 1.231],
+                        [1.463, 0.692, 0.885]
+                    ]
+
+                },
+
+                runtime: {
+
+                    VGG16BN: [
+                        [0.830, 0.441, 0.007],
+                        [0.805, 0.451, 0.008],
+                        [10.053, 4.247, 0.020]
+                    ],
+
+                    ResNet50: [
+                        [1.722, 0.902, 0.021],
+                        [1.969, 1.006, 0.020],
+                        [6.912, 2.612, 0.026]
+                    ],
+
+                    DenseNet121: [
+                        [3.687, 2.258, 0.054],
+                        [3.639, 2.474, 0.058],
+                        [7.700, 3.125, 0.061]
+                    ]
+
+                }
+
+            };
+
+            const methods = [
+                "LIME",
+                "SHAP",
+                "Grad-CAM"
+            ];
+
+            const methodIds = [
+                "lime",
+                "shap",
+                "gradcam"
+            ];
+
+            const datasets = [
+                "CIFAR-10",
+                "SVHN",
+                "Imagenette"
+            ];
+
+            const get = id =>
+                document.getElementById(id);
+
+            const configurations = {
+
+                fidelity: {
+
+                    title: "Fidelity comparison",
+
+                    heading: "Deletion AUC",
+
+                    direction:
+                        "Lower values indicate higher fidelity.",
+
+                    maximum: 1,
+
+                    source: "Table 2, page 9.",
+
+                    explanation:
+                        "Lower deletion AUC indicates that " +
+                        "removing the regions prioritized " +
+                        "by the explanation reduces model " +
+                        "confidence more effectively under " +
+                        "the selected evaluation protocol."
+
+                },
+
+                stability: {
+
+                    title: "Stability comparison",
+
+                    heading: "Lipschitz constant",
+
+                    direction:
+                        "Lower values indicate greater stability.",
+
+                    maximum: 3.5,
+
+                    source: "Table 3, page 11.",
+
+                    explanation:
+                        "Lower values indicate smaller " +
+                        "explanation changes relative to " +
+                        "input changes. Stability does not " +
+                        "necessarily guarantee faithfulness."
+
+                },
+
+                runtime: {
+
+                    title: "Computational time comparison",
+
+                    heading: "Time in seconds",
+
+                    direction:
+                        "Lower values indicate faster explanations.",
+
+                    maximum: 11,
+
+                    source: "Table 6, page 14.",
+
+                    explanation:
+                        "These values represent published " +
+                        "wall-clock runtimes per explanation. " +
+                        "They depend on the hardware and " +
+                        "implementation used in the study."
+
+                }
+
+            };
+
+            function updateComparison() {
+
+                const metric =
+                    get("quant-metric").value;
+
+                const model =
+                    get("quant-model").value;
+
+                const dataset =
+                    Number(get("quant-dataset").value);
+
+                const values =
+                    results[metric][model][dataset];
+
+                const config =
+                    configurations[metric];
+
+                const minimum =
+                    Math.min(...values);
+
+                const bestMethods =
+                    methods.filter(
+                        (_, index) =>
+                            values[index] === minimum
+                    );
+
+                const suffix =
+                    metric === "runtime" ? " s" : "";
+
+                get("quant-chart-title").textContent =
+                    config.title;
+
+                get("quant-direction").textContent =
+                    config.direction;
+
+                get("quant-table-heading").textContent =
+                    config.heading;
+
+                get("quant-axis-max").textContent =
+                    config.maximum;
+
+                get("quant-source-table").textContent =
+                    config.source;
+
+                methodIds.forEach((method, index) => {
+
+                    const value = values[index];
+
+                    get("quant-" + method + "-value")
+                        .textContent =
+                            value.toFixed(3) + suffix;
+
+                    get("quant-" + method + "-bar")
+                        .style.width =
+                            (value / config.maximum * 100)
+                            + "%";
+
+                });
+
+                const table =
+                    get("quant-table-body");
+
+                table.innerHTML = "";
+
+                methods.forEach((method, index) => {
+
+                    const row =
+                        document.createElement("tr");
+
+                    const nameCell =
+                        document.createElement("td");
+
+                    const valueCell =
+                        document.createElement("td");
+
+                    nameCell.textContent = method;
+
+                    valueCell.textContent =
+                        values[index].toFixed(3) + suffix;
+
+                    if (values[index] === minimum) {
+
+                        valueCell.style.fontWeight = "bold";
+
+                        valueCell.style.color = "#52745a";
+
+                    }
+
+                    row.appendChild(nameCell);
+
+                    row.appendChild(valueCell);
+
+                    table.appendChild(row);
+
+                });
+
+                get("quant-interpretation").textContent =
+
+                    bestMethods.join(" and ") +
+
+                    " achieved the lowest reported value " +
+
+                    "among LIME, SHAP and Grad-CAM for " +
+
+                    model + " on " + datasets[dataset] +
+
+                    ", with a measurement of " +
+
+                    minimum.toFixed(3) + suffix + ".";
+
+                let explanation =
+                    config.explanation;
+
+                if (
+                    metric === "stability" &&
+                    dataset === 1 &&
+                    bestMethods.includes("LIME")
+                ) {
+
+                    explanation +=
+
+                        " The authors caution that LIME's " +
+
+                        "apparently strong stability on SVHN " +
+
+                        "may be influenced by nearly constant " +
+
+                        "maps caused by segmentation failure.";
+
+                }
+
+                get("quant-explanation").textContent =
+                    explanation;
+
+            }
+
+            [
+                "quant-metric",
+                "quant-model",
+                "quant-dataset"
+
+            ].forEach(id => {
+
+                get(id).addEventListener(
+                    "change",
+                    updateComparison
+                );
+
+            });
+
+            updateComparison();
+
+        })();
+
+    </script>
+
+</section>
+
+<!-- End Published Quantitative Comparison -->
+
+
                     <section id="quality">
 
                         <h2>Explanation quality comparison</h2>
@@ -2055,6 +2972,10 @@
 
                     <a href="#evidence">
                         Published studies
+                    </a>
+
+                    <a href="quantitative">
+                       Published numerical results
                     </a>
 
                     <a href="#quality">
