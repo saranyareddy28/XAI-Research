@@ -1,0 +1,2285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Comparative Analysis | XAI Research</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .method-panel {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+        }
+
+        .method-panel h3 {
+            color: var(--accent);
+        }
+
+        .method-panel p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .study {
+            margin: 24px 0;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e8dfd5;
+        }
+
+        .study-meta {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .selector {
+            margin: 16px 0;
+        }
+
+        .selector label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .selector select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: white;
+            color: var(--ink);
+        }
+
+        .recommendation {
+            margin-top: 20px;
+            border: 1px solid var(--line);
+            background: var(--soft);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .recommendation h3 {
+            color: var(--accent);
+        }
+
+        .recommendation p {
+            font-size: 14px;
+        }
+
+        .comparison-table {
+            min-width: 600px;
+        }
+
+        .comparison-table th:first-child {
+            width: 22%;
+        }
+
+        .finding {
+            margin-bottom: 24px;
+        }
+
+        .finding h3 {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 800px) {
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
+        </a>
+
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Overview</a>
+
+            <details open>
+
+                <summary>Explanation Methods</summary>
+
+                <a href="lime.html">LIME</a>
+
+                <a href="shap.html">SHAP</a>
+
+                <a href="gradcam.html">Grad-CAM</a>
+
+            </details>
+
+            <p class="nav-label">Research</p>
+
+            <a href="papers.html">
+                Research Papers
+            </a>
+
+            <a href="evaluation.html">
+                Evaluation Metrics
+            </a>
+
+            <a href="comparison.html"
+               aria-current="page">
+
+                Comparative Analysis
+
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
+            </p>
+
+            <details>
+
+                <summary>Resources</summary>
+
+                <a href="resources.html#software">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks">
+                    Benchmarks
+                </a>
+
+            </details>
+
+            <a href="about.html">
+                About the Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+
+            Literature survey
+
+            <br>
+
+            Fall 2026 · CSE 6324
+
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+
+                ☰ Menu
+
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
+
+        </header>
+
+        <main id="main" class="container">
+
+            <header class="article-header">
+
+                <p class="breadcrumb">
+
+                    <a href="index.html">
+                        Overview
+                    </a>
+
+                    / Comparative Analysis
+
+                </p>
+
+                <h1>Comparing explanation methods</h1>
+
+                <p class="lead">
+
+                    A literature-based comparison of
+                    LIME, SHAP and Grad-CAM.
+
+                </p>
+
+                <p class="muted">
+
+                    Understanding their technical
+                    differences, reliability,
+                    computational requirements
+                    and application-specific trade-offs.
+
+                </p>
+
+            </header>
+
+            <div class="article-layout">
+
+                <article class="article-body">
+
+                    <!-- Overview -->
+
+                    <section id="overview">
+
+                        <h2>Comparison objectives</h2>
+
+                        <p>
+
+                            LIME, SHAP and Grad-CAM
+                            all help users investigate
+                            machine learning predictions.
+
+                            However, they approach
+                            the explanation problem
+                            differently.
+
+                        </p>
+
+                        <p>
+
+                            Our objective is to understand
+                            which explanation properties
+                            each method provides and
+                            under what conditions those
+                            explanations may be useful
+                            or unreliable.
+
+                        </p>
+
+                        <div class="note">
+
+                            This comparison synthesizes
+                            published research.
+
+                            We have not conducted a new
+                            experimental benchmark.
+
+                            Published findings are interpreted
+                            within their original datasets,
+                            models and evaluation settings.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Technical comparison -->
+
+                    <section id="technical">
+
+                        <h2>Technical differences</h2>
+
+                        <div class="comparison-grid">
+
+                            <div class="method-panel">
+
+                                <h3>LIME</h3>
+
+                                <p>
+
+                                    Fits an interpretable
+                                    local surrogate using
+                                    perturbed inputs and
+                                    proximity weighting.
+
+                                </p>
+
+                                <a href="lime.html"
+                                   class="card-link">
+
+                                    Technical details →
+
+                                </a>
+
+                            </div>
+
+                            <div class="method-panel">
+
+                                <h3>SHAP</h3>
+
+                                <p>
+
+                                    Allocates a prediction
+                                    difference among features
+                                    using Shapley-based
+                                    attribution principles.
+
+                                </p>
+
+                                <a href="shap.html"
+                                   class="card-link">
+
+                                    Technical details →
+
+                                </a>
+
+                            </div>
+
+                            <div class="method-panel">
+
+                                <h3>Grad-CAM</h3>
+
+                                <p>
+
+                                    Uses gradients and
+                                    convolutional feature maps
+                                    to identify regions
+                                    relevant to a target class.
+
+                                </p>
+
+                                <a href="gradcam.html"
+                                   class="card-link">
+
+                                    Technical details →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table class="comparison-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Property</th>
+
+                                        <th>LIME</th>
+
+                                        <th>SHAP</th>
+
+                                        <th>Grad-CAM</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Foundation</td>
+
+                                        <td>
+                                            Local surrogate
+                                            modeling
+                                        </td>
+
+                                        <td>
+                                            Cooperative
+                                            game theory
+                                        </td>
+
+                                        <td>
+                                            Gradient-based
+                                            localization
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Model access</td>
+
+                                        <td>
+                                            Model predictions
+                                        </td>
+
+                                        <td>
+                                            Depends on
+                                            explainer variant
+                                        </td>
+
+                                        <td>
+                                            Gradients and
+                                            feature maps
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Scope</td>
+
+                                        <td>Local</td>
+
+                                        <td>
+                                            Local and
+                                            aggregated global
+                                        </td>
+
+                                        <td>
+                                            Local and
+                                            class-specific
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Data types</td>
+
+                                        <td>
+                                            Tabular,
+                                            text and images
+                                        </td>
+
+                                        <td>
+                                            Tabular,
+                                            text and images
+                                        </td>
+
+                                        <td>
+                                            Primarily
+                                            image data
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Output</td>
+
+                                        <td>
+                                            Local surrogate
+                                            feature weights
+                                        </td>
+
+                                        <td>
+                                            Signed feature
+                                            attributions
+                                        </td>
+
+                                        <td>
+                                            Spatial heatmap
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Main configuration</td>
+
+                                        <td>
+                                            Sample count,
+                                            kernel width,
+                                            representation
+                                        </td>
+
+                                        <td>
+                                            Explainer variant,
+                                            background data,
+                                            masking assumptions
+                                        </td>
+
+                                        <td>
+                                            Target class,
+                                            target layer,
+                                            normalization
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Computational cost</td>
+
+                                        <td>
+                                            Depends on
+                                            perturbation count
+                                        </td>
+
+                                        <td>
+                                            Highly dependent
+                                            on implementation
+                                        </td>
+
+                                        <td>
+                                            Typically few
+                                            model passes
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Main limitation</td>
+
+                                        <td>
+                                            Sampling instability
+                                            and local
+                                            approximation error
+                                        </td>
+
+                                        <td>
+                                            Background dependence
+                                            and computational
+                                            complexity
+                                        </td>
+
+                                        <td>
+                                            Spatial resolution
+                                            and architectural
+                                            requirements
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Conceptual comparison -->
+
+                    <section id="diagram">
+
+                        <h2>How explanations are generated</h2>
+
+                        <figure class="figure">
+
+                            <svg viewBox="0 0 560 320"
+                                 role="img"
+                                 aria-label="Three explanation
+                                 pipelines for LIME, SHAP and
+                                 Grad-CAM">
+
+                                <rect width="560"
+                                      height="320"
+                                      fill="white"/>
+
+                                <g font-family="system-ui"
+                                   font-size="12"
+                                   fill="#51443a"
+                                   text-anchor="middle">
+
+                                    <text x="95" y="25"
+                                          font-size="17">
+                                        LIME
+                                    </text>
+
+                                    <text x="280" y="25"
+                                          font-size="17">
+                                        SHAP
+                                    </text>
+
+                                    <text x="465" y="25"
+                                          font-size="17">
+                                        Grad-CAM
+                                    </text>
+
+                                </g>
+
+                                <g fill="#faf7f3"
+                                   stroke="#cbb8a5">
+
+                                    <rect x="15" y="45"
+                                          width="160" height="50"
+                                          rx="6"/>
+
+                                    <rect x="200" y="45"
+                                          width="160" height="50"
+                                          rx="6"/>
+
+                                    <rect x="385" y="45"
+                                          width="160" height="50"
+                                          rx="6"/>
+
+                                    <rect x="15" y="125"
+                                          width="160" height="55"
+                                          rx="6"/>
+
+                                    <rect x="200" y="125"
+                                          width="160" height="55"
+                                          rx="6"/>
+
+                                    <rect x="385" y="125"
+                                          width="160" height="55"
+                                          rx="6"/>
+
+                                </g>
+
+                                <g fill="#e8ddd0"
+                                   stroke="#b49b83">
+
+                                    <rect x="15" y="215"
+                                          width="160" height="65"
+                                          rx="6"/>
+
+                                    <rect x="200" y="215"
+                                          width="160" height="65"
+                                          rx="6"/>
+
+                                    <rect x="385" y="215"
+                                          width="160" height="65"
+                                          rx="6"/>
+
+                                </g>
+
+                                <g stroke="#8b6b50"
+                                   stroke-width="1.5"
+                                   fill="none">
+
+                                    <path d="M95 95V125"/>
+                                    <path d="M280 95V125"/>
+                                    <path d="M465 95V125"/>
+
+                                    <path d="M95 180V215"/>
+                                    <path d="M280 180V215"/>
+                                    <path d="M465 180V215"/>
+
+                                    <path d="M90 119L95 125L100 119"/>
+                                    <path d="M275 119L280 125L285 119"/>
+                                    <path d="M460 119L465 125L470 119"/>
+
+                                    <path d="M90 209L95 215L100 209"/>
+                                    <path d="M275 209L280 215L285 209"/>
+                                    <path d="M460 209L465 215L470 209"/>
+
+                                </g>
+
+                                <g font-family="system-ui"
+                                   font-size="12"
+                                   fill="#51443a"
+                                   text-anchor="middle">
+
+                                    <text x="95" y="66">
+                                        Perturb input
+                                    </text>
+
+                                    <text x="95" y="82">
+                                        and query model
+                                    </text>
+
+                                    <text x="280" y="66">
+                                        Evaluate feature
+                                    </text>
+
+                                    <text x="280" y="82">
+                                        coalitions
+                                    </text>
+
+                                    <text x="465" y="66">
+                                        Obtain gradients
+                                    </text>
+
+                                    <text x="465" y="82">
+                                        and activations
+                                    </text>
+
+                                    <text x="95" y="148">
+                                        Fit weighted
+                                    </text>
+
+                                    <text x="95" y="164">
+                                        local surrogate
+                                    </text>
+
+                                    <text x="280" y="148">
+                                        Calculate
+                                    </text>
+
+                                    <text x="280" y="164">
+                                        Shapley attribution
+                                    </text>
+
+                                    <text x="465" y="148">
+                                        Weight spatial
+                                    </text>
+
+                                    <text x="465" y="164">
+                                        feature maps
+                                    </text>
+
+                                    <text x="95" y="243">
+                                        Local feature
+                                    </text>
+
+                                    <text x="95" y="260">
+                                        weights
+                                    </text>
+
+                                    <text x="280" y="243">
+                                        Feature
+                                    </text>
+
+                                    <text x="280" y="260">
+                                        contributions
+                                    </text>
+
+                                    <text x="465" y="243">
+                                        Class-relevant
+                                    </text>
+
+                                    <text x="465" y="260">
+                                        heatmap
+                                    </text>
+
+                                </g>
+
+                            </svg>
+
+                            <figcaption>
+
+                                Figure 1. Conceptual comparison
+                                of the explanation generation
+                                processes. SHAP implementations
+                                may calculate or approximate
+                                coalition-based attributions
+                                differently.
+
+                            </figcaption>
+
+                        </figure>
+
+                    </section>
+
+                    <!-- Published comparative studies -->
+
+                    <section id="evidence">
+
+                        <h2>Evidence from comparative studies</h2>
+
+                        <div class="study">
+
+                            <h3>
+
+                                Study 1: RISE and
+                                perturbation-based evaluation
+
+                            </h3>
+
+                            <p class="study-meta">
+
+                                Petsiuk, Das and Saenko (2018)
+                                · BMVC · Paper P09
+
+                            </p>
+
+                            <p>
+
+                                The RISE study compares
+                                black-box and gradient-based
+                                visual explanation approaches
+                                using deletion, insertion
+                                and pointing-game evaluation.
+
+                            </p>
+
+                            <p>
+
+                                RISE achieved competitive
+                                or improved performance
+                                compared with several
+                                existing methods, including
+                                LIME and Grad-CAM, under
+                                the evaluated conditions.
+
+                                <a href="#ref1">[1]</a>
+
+                            </p>
+
+                            <div class="note">
+
+                                Model-agnostic explanation
+                                methods can be competitive
+                                with gradient-based approaches,
+                                but repeated prediction queries
+                                can increase computational cost.
+
+                            </div>
+
+                        </div>
+
+                        <div class="study">
+
+                            <h3>
+
+                                Study 2: Image feature
+                                attribution benchmarking
+
+                            </h3>
+
+                            <p class="study-meta">
+
+                                Gevaert et al. (2024)
+                                · Machine Learning · Paper P16
+
+                            </p>
+
+                            <p>
+
+                                This study evaluates
+                                seventeen attribution methods
+                                across eight image datasets
+                                with different input dimensions.
+
+                            </p>
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>Image size</th>
+
+                                            <th>Datasets</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr>
+
+                                            <td>28 × 28</td>
+
+                                            <td>
+                                                MNIST,
+                                                FashionMNIST
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <td>32 × 32</td>
+
+                                            <td>
+                                                CIFAR-10,
+                                                CIFAR-100,
+                                                SVHN
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <td>224 × 224</td>
+
+                                            <td>
+                                                ImageNet,
+                                                Caltech-256,
+                                                Places-365
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <p>
+
+                                The authors find that
+                                different evaluation metrics
+                                capture different properties
+                                of attribution maps.
+
+                                Results obtained on one
+                                dataset may not generalize
+                                to another.
+
+                                <a href="#ref2">[2]</a>
+
+                            </p>
+
+                        </div>
+
+                        <div class="study">
+
+                            <h3>
+
+                                Study 3: Direct comparison
+                                of six XAI methods
+
+                            </h3>
+
+                            <p class="study-meta">
+
+                                Skliarov et al. (2025)
+                                · Scientific Reports · Paper P17
+
+                            </p>
+
+                            <p>
+
+                                This study is particularly
+                                relevant because it directly
+                                compares all three methods
+                                selected in our survey.
+
+                            </p>
+
+                            <div class="stats">
+
+                                <div>
+
+                                    <strong>6</strong>
+
+                                    <span>
+                                        Explanation methods
+                                    </span>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>3</strong>
+
+                                    <span>Datasets</span>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>3</strong>
+
+                                    <span>Model architectures</span>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>5</strong>
+
+                                    <span>Evaluation criteria</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <tbody>
+
+                                        <tr>
+
+                                            <th>Methods</th>
+
+                                            <td>
+
+                                                LIME, SHAP,
+                                                Grad-CAM,
+                                                Grad-CAM++,
+                                                Integrated
+                                                Gradients and
+                                                SmoothGrad
+
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <th>Datasets</th>
+
+                                            <td>
+
+                                                CIFAR-10,
+                                                SVHN and
+                                                Imagenette
+
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <th>Models</th>
+
+                                            <td>
+
+                                                VGG16BN,
+                                                ResNet50 and
+                                                DenseNet121
+
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <th>Metrics</th>
+
+                                            <td>
+
+                                                Fidelity,
+                                                stability,
+                                                identity,
+                                                separability
+                                                and runtime
+
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <th>Sample size</th>
+
+                                            <td>
+
+                                                1,000 images
+                                                per dataset
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <h3>Reported findings</h3>
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>Method</th>
+
+                                            <th>Observation</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr>
+
+                                            <td>LIME</td>
+
+                                            <td>
+
+                                                Relatively weaker
+                                                fidelity and
+                                                stability in
+                                                the evaluated
+                                                settings.
+
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <td>SHAP</td>
+
+                                            <td>
+
+                                                Strong performance
+                                                in several
+                                                settings,
+                                                particularly SVHN.
+
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <td>Grad-CAM</td>
+
+                                            <td>
+
+                                                High computational
+                                                efficiency,
+                                                with fidelity
+                                                trade-offs.
+
+                                            </td>
+
+                                        </tr>
+
+                                        <tr>
+
+                                            <td>
+                                                Integrated
+                                                Gradients and
+                                                SmoothGrad
+                                            </td>
+
+                                            <td>
+
+                                                Strong fidelity
+                                                and stability
+                                                in the reported
+                                                experiments.
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <p>
+
+                                The authors conclude
+                                that no single method
+                                performs best across all
+                                evaluation criteria.
+
+                                <a href="#ref3">[3]</a>
+
+                            </p>
+
+                            <div class="note">
+
+                                These observations are
+                                published findings, not
+                                results measured by our team.
+
+                                The deletion-based fidelity
+                                results depend on the selected
+                                occlusion strategy and model.
+
+                                Numerical comparisons should
+                                be taken directly from the
+                                corresponding experimental
+                                tables in the paper.
+
+                            </div>
+
+                            <a class="btn btn-secondary"
+                               href="https://doi.org/10.1038/s41598-025-25839-y"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                View original study and results ↗
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Evaluation comparison -->
+
+                    <section id="quality">
+
+                        <h2>Explanation quality comparison</h2>
+
+                        <div class="table-wrapper">
+
+                            <table class="comparison-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Criterion</th>
+
+                                        <th>LIME</th>
+
+                                        <th>SHAP</th>
+
+                                        <th>Grad-CAM</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Faithfulness</td>
+
+                                        <td>
+
+                                            Depends on
+                                            neighborhood
+                                            and surrogate
+                                            quality.
+
+                                        </td>
+
+                                        <td>
+
+                                            Depends on
+                                            attribution game
+                                            and explainer.
+
+                                        </td>
+
+                                        <td>
+
+                                            Depends on
+                                            selected layer,
+                                            target and model.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Stability</td>
+
+                                        <td>
+
+                                            Random sampling
+                                            may affect
+                                            results.
+
+                                        </td>
+
+                                        <td>
+
+                                            Can vary with
+                                            background data
+                                            and approximation.
+
+                                        </td>
+
+                                        <td>
+
+                                            Deterministic
+                                            under fixed
+                                            compatible settings,
+                                            but may be input
+                                            sensitive.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Interpretability</td>
+
+                                        <td>
+
+                                            Compact
+                                            feature weights.
+
+                                        </td>
+
+                                        <td>
+
+                                            Signed feature
+                                            attributions.
+
+                                        </td>
+
+                                        <td>
+
+                                            Visually intuitive
+                                            spatial heatmaps.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Efficiency</td>
+
+                                        <td>
+
+                                            Multiple model
+                                            queries required.
+
+                                        </td>
+
+                                        <td>
+
+                                            Specialized
+                                            implementations
+                                            can improve speed.
+
+                                        </td>
+
+                                        <td>
+
+                                            Often efficient
+                                            for supported
+                                            vision models.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Localization</td>
+
+                                        <td>
+
+                                            Superpixel-based
+                                            image explanations.
+
+                                        </td>
+
+                                        <td>
+
+                                            Depends on
+                                            image explainer
+                                            representation.
+
+                                        </td>
+
+                                        <td>
+
+                                            Spatial
+                                            class-relevant
+                                            regions.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="muted">
+
+                            This table summarizes technical
+                            properties and literature-based
+                            considerations rather than
+                            assigning numerical rankings.
+
+                        </p>
+
+                    </section>
+
+                    <!-- Interactive method selection -->
+
+                    <section id="selection">
+
+                        <h2>Choosing an explanation method</h2>
+
+                        <p>
+
+                            Method selection depends on
+                            the task, available model
+                            access and explanation objective.
+
+                            Use the example below to
+                            explore suitable candidates.
+
+                        </p>
+
+                        <div class="content-box">
+
+                            <div class="selector">
+
+                                <label for="modality">
+                                    Data type
+                                </label>
+
+                                <select id="modality">
+
+                                    <option value="tabular">
+                                        Tabular data
+                                    </option>
+
+                                    <option value="image">
+                                        Images
+                                    </option>
+
+                                    <option value="text">
+                                        Text
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="selector">
+
+                                <label for="access">
+                                    Model type and access
+                                </label>
+
+                                <select id="access">
+
+                                    <option value="blackbox">
+
+                                        Prediction access only
+
+                                    </option>
+
+                                    <option value="tree">
+
+                                        Supported tree model
+                                        with internal access
+
+                                    </option>
+
+                                    <option value="cnn">
+
+                                        CNN with gradient access
+
+                                    </option>
+
+                                    <option value="other">
+
+                                        Other differentiable model
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="selector">
+
+                                <label for="goal">
+                                    Explanation objective
+                                </label>
+
+                                <select id="goal">
+
+                                    <option value="local">
+
+                                        Individual prediction
+
+                                    </option>
+
+                                    <option value="global">
+
+                                        Global feature importance
+
+                                    </option>
+
+                                    <option value="visual">
+
+                                        Spatial localization
+
+                                    </option>
+
+                                    <option value="fast">
+
+                                        Computational efficiency
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="recommendation"
+                                 aria-live="polite">
+
+                                <h3 id="recommendation-title">
+                                    Suggested methods
+                                </h3>
+
+                                <p id="recommendation-text">
+
+                                </p>
+
+                                <a id="method-link"
+                                   href="lime.html"
+                                   class="card-link">
+
+                                    Explore method →
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        <div class="note">
+
+                            This selector provides
+                            conceptual method-selection
+                            guidance based on technical
+                            compatibility.
+
+                            It is not a trained recommendation
+                            system or an empirical ranking.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Trustworthiness -->
+
+                    <section id="trust">
+
+                        <h2>Trustworthiness concerns</h2>
+
+                        <div class="finding">
+
+                            <h3>Adversarial manipulation</h3>
+
+                            <p>
+
+                                Slack et al. demonstrate
+                                that specially constructed
+                                classifiers can produce
+                                misleading LIME and SHAP
+                                explanations that conceal
+                                discriminatory behavior.
+
+                                <a href="#ref4">[4]</a>
+
+                            </p>
+
+                            <p>
+
+                                An explanation that appears
+                                reasonable should not be
+                                treated as proof of model
+                                fairness.
+
+                            </p>
+
+                        </div>
+
+                        <div class="finding">
+
+                            <h3>Explanation robustness</h3>
+
+                            <p>
+
+                                Alvarez-Melis and Jaakkola
+                                investigate how explanations
+                                respond to small input
+                                perturbations.
+
+                                Their work motivates
+                                robustness measurements
+                                alongside faithfulness.
+
+                                <a href="#ref5">[5]</a>
+
+                            </p>
+
+                        </div>
+
+                        <div class="finding">
+
+                            <h3>Evaluation reproducibility</h3>
+
+                            <p>
+
+                                OpenXAI, Quantus and M4
+                                provide frameworks and tools
+                                for systematic explanation
+                                evaluation.
+
+                                Their contributions highlight
+                                the importance of reporting
+                                experimental configurations
+                                and evaluating complementary
+                                quality criteria.
+
+                                <a href="#ref6">[6]</a>
+                                <a href="#ref7">[7]</a>
+                                <a href="#ref8">[8]</a>
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Research synthesis -->
+
+                    <section id="findings">
+
+                        <h2>Our literature survey findings</h2>
+
+                        <h3>
+
+                            1. No universal explanation method
+
+                        </h3>
+
+                        <p>
+
+                            The reviewed comparative
+                            literature does not establish
+                            one universally superior
+                            explanation method.
+
+                            Performance depends on
+                            experimental conditions and
+                            the properties being evaluated.
+
+                        </p>
+
+                        <h3>
+
+                            2. Model access affects method selection
+
+                        </h3>
+
+                        <p>
+
+                            LIME can operate through
+                            prediction queries.
+
+                            SHAP provides both model-agnostic
+                            and model-specific implementations.
+
+                            Grad-CAM requires access to
+                            appropriate internal activations
+                            and gradients.
+
+                        </p>
+
+                        <h3>
+
+                            3. Explanation quality involves trade-offs
+
+                        </h3>
+
+                        <p>
+
+                            High computational efficiency
+                            does not guarantee high
+                            faithfulness.
+
+                            Similarly, an understandable
+                            explanation does not guarantee
+                            that it accurately represents
+                            the underlying model.
+
+                        </p>
+
+                        <h3>
+
+                            4. Evaluation must be multidimensional
+
+                        </h3>
+
+                        <p>
+
+                            Faithfulness, stability,
+                            robustness, interpretability,
+                            localization and efficiency
+                            provide complementary
+                            information about explanation
+                            quality.
+
+                        </p>
+
+                        <h3>
+
+                            5. Comparisons require common conditions
+
+                        </h3>
+
+                        <p>
+
+                            Researchers should control
+                            datasets, model architectures,
+                            target predictions,
+                            explanation representations
+                            and evaluation configurations
+                            whenever possible.
+
+                        </p>
+
+                    </section>
+
+                    <!-- Conclusion -->
+
+                    <section id="conclusion">
+
+                        <h2>Conclusion</h2>
+
+                        <p>
+
+                            LIME offers flexible local
+                            explanations through interpretable
+                            surrogate models.
+
+                            SHAP provides mathematically
+                            defined feature attributions,
+                            while Grad-CAM offers spatial
+                            explanations for compatible
+                            vision architectures.
+
+                        </p>
+
+                        <p>
+
+                            The reviewed research indicates
+                            that each method has distinct
+                            advantages and limitations.
+
+                            Selecting a method requires
+                            considering the available
+                            model access, data modality,
+                            explanation objective and
+                            evaluation requirements.
+
+                        </p>
+
+                        <p>
+
+                            Our overall conclusion is that
+                            trustworthy explainable AI
+                            requires both meaningful
+                            explanations and systematic
+                            evaluation of their reliability.
+
+                        </p>
+
+                        <a href="research-gaps.html"
+                           class="card-link">
+
+                            Explore unresolved research
+                            challenges →
+
+                        </a>
+
+                    </section>
+
+                    <!-- Research references -->
+
+                    <section id="references">
+
+                        <h2>References</h2>
+
+                        <ol class="references">
+
+                            <li id="ref1">
+
+                                Petsiuk, V., Das, A.,
+                                &amp; Saenko, K. (2018).
+
+                                <em>
+
+                                    RISE: Randomized Input
+                                    Sampling for Explanation
+                                    of Black-box Models.
+
+                                </em>
+
+                                BMVC.
+
+                                <a href="https://arxiv.org/abs/1806.07421">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref2">
+
+                                Gevaert, A., et al. (2024).
+
+                                <em>
+
+                                    Evaluating feature
+                                    attribution methods
+                                    in the image domain.
+
+                                </em>
+
+                                Machine Learning, 113,
+                                6019–6064.
+
+                                <a href="https://doi.org/10.1007/s10994-024-06550-x">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref3">
+
+                                Skliarov, M., El Shawi, R.,
+                                Dhaoui, C., &amp; Ahmed, N.
+                                (2025).
+
+                                <em>
+
+                                    A comparative evaluation
+                                    of explainability
+                                    techniques for image data.
+
+                                </em>
+
+                                Scientific Reports, 15,
+                                41898.
+
+                                <a href="https://doi.org/10.1038/s41598-025-25839-y">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref4">
+
+                                Slack, D., et al. (2020).
+
+                                <em>
+
+                                    Fooling LIME and SHAP:
+                                    Adversarial Attacks on
+                                    Post hoc Explanation Methods.
+
+                                </em>
+
+                                AIES.
+
+                                <a href="https://doi.org/10.1145/3375627.3375830">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref5">
+
+                                Alvarez-Melis, D.,
+                                &amp; Jaakkola, T. S. (2018).
+
+                                <em>
+
+                                    On the Robustness of
+                                    Interpretability Methods.
+
+                                </em>
+
+                                Workshop paper.
+
+                                <a href="https://arxiv.org/abs/1806.08049">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref6">
+
+                                Agarwal, C., et al. (2022).
+
+                                <em>
+
+                                    OpenXAI: Towards a
+                                    Transparent Evaluation of
+                                    Post hoc Model Explanations.
+
+                                </em>
+
+                                NeurIPS.
+
+                                <a href="https://arxiv.org/abs/2206.11104">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref7">
+
+                                Hedström, A., et al. (2023).
+
+                                <em>
+
+                                    Quantus: An Explainable AI
+                                    Toolkit for Responsible
+                                    Evaluation of Neural Network
+                                    Explanations and Beyond.
+
+                                </em>
+
+                                Journal of Machine Learning
+                                Research.
+
+                                <a href="https://jmlr.org/papers/v24/22-0142.html">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref8">
+
+                                Li et al. (2023).
+
+                                <em>
+
+                                    M4: A Unified XAI Benchmark
+                                    for Faithfulness Evaluation
+                                    of Feature Attribution
+                                    Methods across Metrics,
+                                    Modalities and Models.
+
+                                </em>
+
+                                NeurIPS.
+
+                                <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/05957c194f4c77ac9d91e1374d2def6b-Abstract-Datasets_and_Benchmarks.html">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                        </ol>
+
+                    </section>
+
+                    <div class="page-navigation">
+
+                        <a class="btn btn-secondary"
+                           href="evaluation.html">
+
+                            ← Evaluation metrics
+
+                        </a>
+
+                        <a class="btn"
+                           href="research-gaps.html">
+
+                            Research gaps →
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Section navigation -->
+
+                <nav class="toc"
+                     aria-label="On this page">
+
+                    <strong>On this page</strong>
+
+                    <a href="#overview">
+                        Objectives
+                    </a>
+
+                    <a href="#technical">
+                        Technical comparison
+                    </a>
+
+                    <a href="#diagram">
+                        Explanation pipelines
+                    </a>
+
+                    <a href="#evidence">
+                        Published studies
+                    </a>
+
+                    <a href="#quality">
+                        Explanation quality
+                    </a>
+
+                    <a href="#selection">
+                        Method selection
+                    </a>
+
+                    <a href="#trust">
+                        Trustworthiness
+                    </a>
+
+                    <a href="#findings">
+                        Survey findings
+                    </a>
+
+                    <a href="#conclusion">
+                        Conclusion
+                    </a>
+
+                    <a href="#references">
+                        References
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                <a href="about.html">
+
+                    Team contributions and AI disclosure
+
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Method selection demonstration -->
+
+    <script>
+
+        const byId = id =>
+            document.getElementById(id);
+
+        function updateRecommendation() {
+
+            const modality =
+                byId("modality").value;
+
+            const access =
+                byId("access").value;
+
+            const goal =
+                byId("goal").value;
+
+            let title = "";
+
+            let message = "";
+
+            let link = "comparison.html";
+
+
+            if (
+                goal === "visual" &&
+                modality !== "image"
+            ) {
+
+                title =
+                    "Spatial localization may not apply";
+
+                message =
+                    "Spatial heatmaps are primarily " +
+                    "appropriate for inputs with meaningful " +
+                    "spatial structure. Select individual " +
+                    "prediction or global feature importance.";
+
+            }
+
+            else if (
+                modality === "image" &&
+                access === "cnn" &&
+                (goal === "visual" || goal === "fast")
+            ) {
+
+                title =
+                    "Consider Grad-CAM";
+
+                message =
+                    "Grad-CAM can generate class-specific " +
+                    "spatial explanations efficiently using " +
+                    "the gradients and feature maps of a " +
+                    "compatible CNN. Evaluate localization " +
+                    "and faithfulness separately.";
+
+                link = "gradcam.html";
+
+            }
+
+            else if (
+                access === "tree" &&
+                modality === "tabular"
+            ) {
+
+                title =
+                    "Consider TreeSHAP";
+
+                message =
+                    "For a supported tree-based model, " +
+                    "TreeSHAP can efficiently calculate " +
+                    "feature attributions. These can be " +
+                    "used for individual predictions and " +
+                    "aggregated global analysis.";
+
+                link = "shap.html";
+
+            }
+
+            else if (goal === "global") {
+
+                title =
+                    "Consider aggregated SHAP explanations";
+
+                message =
+                    "Local SHAP values can be aggregated " +
+                    "across representative instances to " +
+                    "investigate overall feature importance. " +
+                    "Choose an explainer compatible with " +
+                    "the model and data representation.";
+
+                link = "shap.html";
+
+            }
+
+            else if (
+                modality === "image" &&
+                goal === "visual"
+            ) {
+
+                title =
+                    "Consider image LIME or image SHAP";
+
+                message =
+                    "Perturbation-based image explainers " +
+                    "can identify influential image regions " +
+                    "without requiring convolutional " +
+                    "feature maps. The segmentation and " +
+                    "masking strategy require evaluation.";
+
+                link = "lime.html";
+
+            }
+
+            else if (goal === "fast") {
+
+                title =
+                    "Benchmark compatible implementations";
+
+                message =
+                    "Runtime depends on model architecture, " +
+                    "sample count and explainer variant. " +
+                    "There is no universal fastest method " +
+                    "for every model and data type.";
+
+                link = "evaluation.html";
+
+            }
+
+            else {
+
+                title =
+                    "Consider LIME and SHAP";
+
+                message =
+                    "Both provide local explanations for " +
+                    "individual predictions using suitable " +
+                    "feature representations. LIME fits " +
+                    "a local surrogate, while SHAP uses " +
+                    "Shapley-based attribution. Compare " +
+                    "fidelity, stability and runtime before " +
+                    "selecting a method.";
+
+                link = "lime.html";
+
+            }
+
+            byId("recommendation-title")
+                .textContent = title;
+
+            byId("recommendation-text")
+                .textContent = message;
+
+            byId("method-link").href = link;
+
+        }
+
+
+        ["modality", "access", "goal"]
+            .forEach(id => {
+
+                byId(id).addEventListener(
+
+                    "change",
+
+                    updateRecommendation
+
+                );
+
+            });
+
+
+        updateRecommendation();
+
+    </script>
+
+</body>
+
+</html>
