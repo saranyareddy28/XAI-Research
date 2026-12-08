@@ -1,0 +1,2887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Evaluation Metrics | XAI Research</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .metric-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .metric-item {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px;
+            background: white;
+        }
+
+        .metric-item h3 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        .metric-item p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .metric-direction {
+            color: #52745a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .experiment-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .control-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 6px;
+            color: var(--ink);
+        }
+
+        .chart-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .chart-result {
+            padding: 15px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+
+        .chart-result small {
+            color: var(--muted);
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .legend-color {
+            display: inline-block;
+            width: 18px;
+            height: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .feature-order {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 15px 0;
+        }
+
+        .feature-token {
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            background: var(--soft);
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .protocol {
+            border-left: 2px solid var(--line);
+            padding-left: 24px;
+            margin: 25px 0;
+        }
+
+        .protocol-step {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .protocol-step::before {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            left: -30px;
+            top: 8px;
+        }
+
+        .protocol-step h3 {
+            margin-bottom: 6px;
+        }
+
+        .protocol-step p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .research-observation {
+            padding: 18px 0;
+            border-bottom: 1px solid #e8dfd5;
+        }
+
+        .research-observation:last-child {
+            border-bottom: 0;
+        }
+
+        @media (max-width: 550px) {
+
+            .metric-summary,
+            .chart-results {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
+
+    <!-- Common sidebar -->
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
+        </a>
+
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">
+                Overview
+            </a>
+
+            <details open>
+
+                <summary>
+                    Explanation Methods
+                </summary>
+
+                <a href="lime.html">LIME</a>
+
+                <a href="shap.html">SHAP</a>
+
+                <a href="gradcam.html">Grad-CAM</a>
+
+            </details>
+
+            <p class="nav-label">
+                Research
+            </p>
+
+            <a href="papers.html">
+                Research Papers
+            </a>
+
+            <a href="evaluation.html"
+               aria-current="page">
+
+                Evaluation Metrics
+
+            </a>
+
+            <a href="comparison.html">
+                Comparative Analysis
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
+            </p>
+
+            <details>
+
+                <summary>Resources</summary>
+
+                <a href="resources.html#software">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks">
+                    Benchmarks
+                </a>
+
+            </details>
+
+            <a href="about.html">
+                About the Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+
+            Literature survey
+
+            <br>
+
+            Fall 2026 · CSE 6324
+
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+
+                ☰ Menu
+
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
+
+        </header>
+
+        <main id="main" class="container">
+
+            <header class="article-header">
+
+                <p class="breadcrumb">
+
+                    <a href="index.html">
+                        Overview
+                    </a>
+
+                    / Evaluation Metrics
+
+                </p>
+
+                <h1>Evaluating explanations</h1>
+
+                <p class="lead">
+
+                    How do we determine whether
+                    an explanation is reliable,
+                    meaningful and useful?
+
+                </p>
+
+            </header>
+
+            <div class="article-layout">
+
+                <article class="article-body">
+
+                    <!-- Introduction -->
+
+                    <section id="overview">
+
+                        <h2>Why evaluation matters</h2>
+
+                        <p>
+
+                            An explanation can appear
+                            convincing without accurately
+                            representing a model's behavior.
+
+                            A visually attractive heatmap
+                            or an understandable feature
+                            ranking is not sufficient
+                            evidence of reliability.
+
+                        </p>
+
+                        <p>
+
+                            Evaluating explainable AI
+                            therefore requires examining
+                            several aspects of explanation
+                            quality rather than relying on
+                            a single measurement.
+
+                        </p>
+
+                        <div class="note">
+
+                            <strong>Prediction accuracy
+                            versus explanation quality:</strong>
+
+                            A classifier can achieve high
+                            accuracy while producing
+                            unreliable explanations.
+
+                            Model performance and explanation
+                            performance should be evaluated
+                            separately.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Main evaluation criteria -->
+
+                    <section id="criteria">
+
+                        <h2>Core evaluation criteria</h2>
+
+                        <div class="metric-summary">
+
+                            <div class="metric-item">
+
+                                <h3>Faithfulness</h3>
+
+                                <p>
+
+                                    Measures whether
+                                    explanations reflect
+                                    the actual behavior
+                                    of the model.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Stronger model agreement
+                                </span>
+
+                            </div>
+
+                            <div class="metric-item">
+
+                                <h3>Local fidelity</h3>
+
+                                <p>
+
+                                    Measures how accurately
+                                    a surrogate reproduces
+                                    the original model's
+                                    predictions nearby.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Lower approximation error
+                                </span>
+
+                            </div>
+
+                            <div class="metric-item">
+
+                                <h3>Stability</h3>
+
+                                <p>
+
+                                    Examines consistency
+                                    across repeated
+                                    explanation runs under
+                                    equivalent conditions.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Lower unexplained variation
+                                </span>
+
+                            </div>
+
+                            <div class="metric-item">
+
+                                <h3>Robustness</h3>
+
+                                <p>
+
+                                    Examines explanation
+                                    changes under small
+                                    meaningful changes
+                                    to an input.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Appropriate sensitivity
+                                </span>
+
+                            </div>
+
+                            <div class="metric-item">
+
+                                <h3>Interpretability</h3>
+
+                                <p>
+
+                                    Determines whether
+                                    explanations can be
+                                    understood and used
+                                    by their intended audience.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Clear and useful explanations
+                                </span>
+
+                            </div>
+
+                            <div class="metric-item">
+
+                                <h3>Efficiency</h3>
+
+                                <p>
+
+                                    Measures computation
+                                    time, memory and model
+                                    queries required to
+                                    produce explanations.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Lower comparable cost
+                                </span>
+
+                            </div>
+
+                            <div class="metric-item">
+
+                                <h3>Localization</h3>
+
+                                <p>
+
+                                    Measures agreement
+                                    between highlighted
+                                    image regions and
+                                    annotated objects.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Higher spatial agreement
+                                </span>
+
+                            </div>
+
+                            <div class="metric-item">
+
+                                <h3>Sanity checks</h3>
+
+                                <p>
+
+                                    Investigate whether
+                                    explanations respond
+                                    to changes in learned
+                                    model parameters or data.
+
+                                </p>
+
+                                <span class="metric-direction">
+                                    Evidence of model dependence
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Faithfulness -->
+
+                    <section id="faithfulness">
+
+                        <h2>Faithfulness: deletion and insertion</h2>
+
+                        <p>
+
+                            Perturbation-based evaluation
+                            investigates whether features
+                            identified as important actually
+                            influence a selected model output.
+
+                        </p>
+
+                        <p>
+
+                            Petsiuk, Das and Saenko use
+                            deletion and insertion metrics
+                            to evaluate visual explanations
+                            in their RISE study.
+
+                            <a href="#ref1">[1]</a>
+
+                        </p>
+
+                        <h3>Deletion</h3>
+
+                        <p>
+
+                            Begin with the original input.
+                            Gradually remove or replace
+                            the most important features.
+
+                            Record the selected model score
+                            after each modification.
+
+                        </p>
+
+                        <p>
+
+                            When the ranking identifies
+                            strongly supportive features,
+                            the score should generally
+                            decrease quickly.
+
+                        </p>
+
+                        <h3>Insertion</h3>
+
+                        <p>
+
+                            Begin with a reference input.
+                            Gradually restore features
+                            according to their importance.
+
+                            Record how the selected
+                            prediction changes.
+
+                        </p>
+
+                        <p>
+
+                            A useful ranking of supportive
+                            features should generally
+                            increase the score quickly.
+
+                        </p>
+
+                        <!-- Evaluation diagram -->
+
+                        <figure class="figure">
+
+                            <svg viewBox="0 0 550 235"
+                                 role="img"
+                                 aria-labelledby="curve-title">
+
+                                <title id="curve-title">
+
+                                    Conceptual comparison of
+                                    deletion and insertion curves
+
+                                </title>
+
+                                <rect width="550"
+                                      height="235"
+                                      fill="white"
+                                      rx="5"/>
+
+                                <!-- Deletion axes -->
+
+                                <g stroke="#b5a89a"
+                                   stroke-width="1.2">
+
+                                    <path d="M45 40V185H245"
+                                          fill="none"/>
+
+                                    <path d="M315 40V185H515"
+                                          fill="none"/>
+
+                                </g>
+
+                                <!-- Deletion curves -->
+
+                                <path
+
+                                    d="M45 50
+                                       Q65 145 120 165
+                                       T245 180"
+
+                                    fill="none"
+                                    stroke="#65836c"
+                                    stroke-width="3"/>
+
+                                <path
+
+                                    d="M45 50
+                                       L245 180"
+
+                                    fill="none"
+                                    stroke="#b26c59"
+                                    stroke-width="2"
+                                    stroke-dasharray="6 4"/>
+
+                                <!-- Insertion curves -->
+
+                                <path
+
+                                    d="M315 180
+                                       Q340 75 390 57
+                                       T515 50"
+
+                                    fill="none"
+                                    stroke="#65836c"
+                                    stroke-width="3"/>
+
+                                <path
+
+                                    d="M315 180
+                                       L515 50"
+
+                                    fill="none"
+                                    stroke="#b26c59"
+                                    stroke-width="2"
+                                    stroke-dasharray="6 4"/>
+
+                                <g fill="#51443a"
+                                   font-size="12"
+                                   font-family="system-ui"
+                                   text-anchor="middle">
+
+                                    <text x="145" y="22">
+
+                                        Deletion
+
+                                    </text>
+
+                                    <text x="415" y="22">
+
+                                        Insertion
+
+                                    </text>
+
+                                    <text x="145" y="210">
+
+                                        Features removed
+
+                                    </text>
+
+                                    <text x="415" y="210">
+
+                                        Features restored
+
+                                    </text>
+
+                                    <text x="25" y="50">
+
+                                        1
+
+                                    </text>
+
+                                    <text x="25" y="185">
+
+                                        0
+
+                                    </text>
+
+                                    <text x="295" y="50">
+
+                                        1
+
+                                    </text>
+
+                                    <text x="295" y="185">
+
+                                        0
+
+                                    </text>
+
+                                </g>
+
+                            </svg>
+
+                            <div class="chart-legend">
+
+                                <span>
+
+                                    <span class="legend-color"
+                                          style="background:#65836c">
+                                    </span>
+
+                                    Desired curve
+
+                                </span>
+
+                                <span>
+
+                                    <span class="legend-color"
+                                          style="background:#b26c59">
+                                    </span>
+
+                                    Reference curve
+
+                                </span>
+
+                            </div>
+
+                            <figcaption>
+
+                                Figure 1. Conceptual deletion
+                                and insertion curves, based on
+                                the evaluation principles
+                                discussed in RISE [1].
+
+                                These curves are illustrative,
+                                not published numerical results.
+
+                            </figcaption>
+
+                        </figure>
+
+                        <h3>Area under the curve</h3>
+
+                        <p>
+
+                            The overall curve can be
+                            summarized using the area
+                            under the curve, or AUC.
+
+                            A numerical approximation
+                            can be calculated using
+                            the trapezoidal rule.
+
+                        </p>
+
+                        <div class="formula">
+
+                            AUC = Σ<sub>k</sub>
+
+                            [(y<sub>k</sub> +
+                            y<sub>k+1</sub>) / 2]
+
+                            (t<sub>k+1</sub> −
+                            t<sub>k</sub>)
+
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Metric</th>
+
+                                        <th>Preferred direction</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Deletion AUC</td>
+
+                                        <td>Lower</td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Insertion AUC</td>
+
+                                        <td>Higher</td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="note">
+
+                            These preferred directions
+                            assume the explanation ranks
+                            features supportive of the
+                            selected target score.
+
+                            Results depend on the baseline,
+                            feature representation, removal
+                            strategy and model response
+                            to modified inputs.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Interactive demonstration -->
+
+                    <section id="demo">
+
+                        <h2>Interactive evaluation example</h2>
+
+                        <p>
+
+                            This demonstration uses a
+                            synthetic classifier with
+                            six input features.
+
+                            Compare different feature
+                            rankings to observe their
+                            effect on deletion and
+                            insertion curves.
+
+                        </p>
+
+                        <div class="content-box">
+
+                            <div class="experiment-controls">
+
+                                <div class="control-group">
+
+                                    <label for="ranking">
+
+                                        Feature ranking
+
+                                    </label>
+
+                                    <select id="ranking">
+
+                                        <option value="correct">
+
+                                            Most important first
+
+                                        </option>
+
+                                        <option value="reverse">
+
+                                            Least important first
+
+                                        </option>
+
+                                        <option value="random">
+
+                                            Random ranking
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="control-group">
+
+                                    <label for="baseline">
+
+                                        Replacement baseline
+
+                                    </label>
+
+                                    <select id="baseline">
+
+                                        <option value="0">
+
+                                            Zero baseline
+
+                                        </option>
+
+                                        <option value="0.5">
+
+                                            Midpoint baseline
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <h3>Feature modification order</h3>
+
+                            <div id="feature-order"
+                                 class="feature-order">
+
+                            </div>
+
+                            <button id="shuffle"
+                                    type="button"
+                                    class="btn btn-secondary">
+
+                                Generate random ranking
+
+                            </button>
+
+                            <button id="reset"
+                                    type="button"
+                                    class="btn btn-secondary">
+
+                                Reset
+
+                            </button>
+
+                            <figure class="figure">
+
+                                <svg id="evaluation-chart"
+                                     viewBox="0 0 520 280"
+                                     role="img"
+                                     aria-label="Interactive deletion
+                                     and insertion curves">
+
+                                </svg>
+
+                                <div class="chart-legend">
+
+                                    <span>
+
+                                        <span class="legend-color"
+                                              style="background:#b26c59">
+                                        </span>
+
+                                        Deletion
+
+                                    </span>
+
+                                    <span>
+
+                                        <span class="legend-color"
+                                              style="background:#65836c">
+                                        </span>
+
+                                        Insertion
+
+                                    </span>
+
+                                </div>
+
+                                <figcaption>
+
+                                    Figure 2. Curves calculated
+                                    from the synthetic model
+                                    using the selected feature
+                                    modification order.
+
+                                </figcaption>
+
+                            </figure>
+
+                            <div class="chart-results"
+                                 aria-live="polite">
+
+                                <div class="chart-result">
+
+                                    <small>
+
+                                        Deletion AUC
+
+                                    </small>
+
+                                    <div class="metric"
+                                         id="deletion-auc">
+
+                                        —
+
+                                    </div>
+
+                                    <small>
+
+                                        Lower is preferred
+
+                                    </small>
+
+                                </div>
+
+                                <div class="chart-result">
+
+                                    <small>
+
+                                        Insertion AUC
+
+                                    </small>
+
+                                    <div class="metric"
+                                         id="insertion-auc">
+
+                                        —
+
+                                    </div>
+
+                                    <small>
+
+                                        Higher is preferred
+
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <p id="interpretation"
+                               class="note"
+                               aria-live="polite">
+
+                            </p>
+
+                            <details>
+
+                                <summary style="cursor:pointer;
+                                                font-weight:600;">
+
+                                    View calculated model scores
+
+                                </summary>
+
+                                <div class="table-wrapper">
+
+                                    <table>
+
+                                        <thead>
+
+                                            <tr>
+
+                                                <th>Features changed</th>
+
+                                                <th>Deletion score</th>
+
+                                                <th>Insertion score</th>
+
+                                            </tr>
+
+                                        </thead>
+
+                                        <tbody id="curve-table">
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </details>
+
+                        </div>
+
+                        <div class="note">
+
+                            The model and feature weights
+                            are synthetic and intentionally
+                            simple.
+
+                            This example demonstrates
+                            evaluation principles.
+                            It does not report measured
+                            LIME, SHAP or Grad-CAM results.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Local fidelity -->
+
+                    <section id="fidelity">
+
+                        <h2>Measuring local fidelity</h2>
+
+                        <p>
+
+                            Local fidelity is particularly
+                            important for methods that
+                            approximate a complex model
+                            using a simpler surrogate,
+                            such as LIME.
+
+                        </p>
+
+                        <p>
+
+                            One approach is to measure
+                            the weighted mean squared
+                            difference between the original
+                            model and its surrogate.
+
+                        </p>
+
+                        <div class="formula">
+
+                            Weighted MSE =
+
+                            Σ w<sub>i</sub>
+                            [f(z<sub>i</sub>) −
+                            g(z<sub>i</sub>)]²
+
+                            / Σ w<sub>i</sub>
+
+                        </div>
+
+                        <p>
+
+                            Here, f represents the original
+                            model, g represents the surrogate,
+                            and w assigns greater importance
+                            to samples near the input
+                            being explained.
+
+                        </p>
+
+                        <p>
+
+                            Lower weighted error indicates
+                            closer agreement on the evaluated
+                            neighborhood.
+
+                            Whenever possible, fidelity should
+                            be checked using nearby samples
+                            not used to fit the surrogate.
+
+                        </p>
+
+                        <p>
+
+                            <a href="lime.html#demo">
+
+                                Explore the local surrogate
+                                demonstration →
+
+                            </a>
+
+                        </p>
+
+                        <h3>SHAP additivity</h3>
+
+                        <p>
+
+                            SHAP also provides a reconstruction
+                            check by summing the baseline
+                            and feature attributions.
+
+                        </p>
+
+                        <div class="formula">
+
+                            Error = | f(x) −
+
+                            (φ<sub>0</sub> +
+
+                            Σ φ<sub>i</sub>) |
+
+                        </div>
+
+                        <p>
+
+                            A small reconstruction error
+                            demonstrates additivity in the
+                            explained output space.
+
+                            However, additivity alone does
+                            not establish that the attribution
+                            is faithful under a particular
+                            intervention.
+
+                        </p>
+
+                        <p>
+
+                            <a href="shap.html#demo">
+
+                                Explore the SHAP additivity
+                                demonstration →
+
+                            </a>
+
+                        </p>
+
+                    </section>
+
+                    <!-- Stability and robustness -->
+
+                    <section id="stability">
+
+                        <h2>Stability and robustness</h2>
+
+                        <p>
+
+                            Stability and robustness are
+                            related but should be evaluated
+                            under clearly defined conditions.
+
+                        </p>
+
+                        <h3>Repeatability</h3>
+
+                        <p>
+
+                            Generate multiple explanations
+                            for the same model and input.
+
+                            Change only the random seed
+                            or sampling process and measure
+                            how the explanations differ.
+
+                        </p>
+
+                        <h3>Input robustness</h3>
+
+                        <p>
+
+                            Introduce small, meaningful
+                            modifications to an input.
+
+                            Compare the explanation before
+                            and after modification while
+                            also recording changes in the
+                            model's prediction.
+
+                        </p>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Measure</th>
+
+                                        <th>Application</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Spearman correlation</td>
+
+                                        <td>
+
+                                            Compare feature
+                                            importance rankings.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Cosine similarity</td>
+
+                                        <td>
+
+                                            Compare attribution
+                                            vector directions.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Top-k overlap</td>
+
+                                        <td>
+
+                                            Compare the most
+                                            important selected
+                                            features.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Maximum sensitivity</td>
+
+                                        <td>
+
+                                            Investigate the largest
+                                            explanation variation
+                                            within a defined
+                                            input neighborhood.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+
+                            Yeh et al. examine infidelity
+                            and sensitivity as quantitative
+                            criteria for evaluating
+                            explanations.
+
+                            <a href="#ref2">[2]</a>
+
+                        </p>
+
+                        <p>
+
+                            Their analysis shows why
+                            sensitivity alone is insufficient:
+                            a constant explanation can have
+                            minimal sensitivity while providing
+                            little useful information.
+
+                        </p>
+
+                        <div class="note">
+
+                            An explanation does not always
+                            need to remain unchanged.
+
+                            If the model's actual behavior
+                            changes meaningfully, the
+                            explanation may appropriately
+                            change as well.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Localization -->
+
+                    <section id="localization">
+
+                        <h2>Evaluating visual localization</h2>
+
+                        <p>
+
+                            Image explanation methods
+                            produce spatial importance
+                            information that can be compared
+                            with annotated objects or regions.
+
+                        </p>
+
+                        <p>
+
+                            This is particularly relevant
+                            to Grad-CAM, image LIME and
+                            image-based SHAP explanations.
+
+                        </p>
+
+                        <figure class="figure">
+
+                            <svg viewBox="0 0 500 220"
+                                 role="img"
+                                 aria-labelledby="iou-title">
+
+                                <title id="iou-title">
+
+                                    Illustration of overlapping
+                                    annotated and highlighted
+                                    image regions
+
+                                </title>
+
+                                <rect width="500"
+                                      height="220"
+                                      fill="white"
+                                      rx="5"/>
+
+                                <rect x="30" y="20"
+                                      width="260" height="180"
+                                      rx="8"
+                                      fill="#f5f1eb"
+                                      stroke="#cbb8a5"/>
+
+                                <!-- Annotated object -->
+
+                                <rect x="60" y="50"
+                                      width="135" height="100"
+                                      fill="#789b80"
+                                      opacity=".45"
+                                      stroke="#52745a"
+                                      stroke-width="2"/>
+
+                                <!-- Explanation mask -->
+
+                                <rect x="120" y="80"
+                                      width="130" height="95"
+                                      fill="#c99579"
+                                      opacity=".5"
+                                      stroke="#b26c59"
+                                      stroke-width="2"/>
+
+                                <rect x="120" y="80"
+                                      width="75" height="70"
+                                      fill="#76543b"
+                                      opacity=".5"/>
+
+                                <!-- Legend -->
+
+                                <g font-size="12"
+                                   font-family="system-ui"
+                                   fill="#51443a">
+
+                                    <rect x="315" y="55"
+                                          width="15" height="15"
+                                          fill="#9db7a2"/>
+
+                                    <text x="338" y="67">
+
+                                        Annotation
+
+                                    </text>
+
+                                    <rect x="315" y="90"
+                                          width="15" height="15"
+                                          fill="#d6ad97"/>
+
+                                    <text x="338" y="102">
+
+                                        Explanation
+
+                                    </text>
+
+                                    <rect x="315" y="125"
+                                          width="15" height="15"
+                                          fill="#95765f"/>
+
+                                    <text x="338" y="137">
+
+                                        Intersection
+
+                                    </text>
+
+                                </g>
+
+                            </svg>
+
+                            <figcaption>
+
+                                Figure 3. Conceptual overlap
+                                between an annotated region
+                                and an explanation mask.
+
+                            </figcaption>
+
+                        </figure>
+
+                        <h3>Intersection over Union</h3>
+
+                        <div class="formula">
+
+                            IoU = | A ∩ B | / | A ∪ B |
+
+                        </div>
+
+                        <p>
+
+                            A represents the thresholded
+                            explanation mask and B represents
+                            the annotated region.
+
+                            Higher IoU indicates greater
+                            spatial overlap under the
+                            chosen threshold.
+
+                        </p>
+
+                        <h3>Pointing game</h3>
+
+                        <p>
+
+                            The most salient point in
+                            an explanation is checked
+                            against a reference object
+                            region.
+
+                            A hit occurs when the point
+                            lies inside that region.
+
+                        </p>
+
+                        <div class="formula">
+
+                            Hit rate = Number of hits
+                            / Number of evaluated examples
+
+                        </div>
+
+                        <p>
+
+                            RISE includes a pointing-based
+                            evaluation in addition to
+                            deletion and insertion.
+
+                            <a href="#ref1">[1]</a>
+
+                        </p>
+
+                        <div class="note">
+
+                            Localization accuracy is not
+                            equivalent to faithfulness.
+
+                            A model may genuinely depend
+                            on background information,
+                            even if the annotated object
+                            is located elsewhere.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Interpretability and efficiency -->
+
+                    <section id="practical">
+
+                        <h2>Practical explanation quality</h2>
+
+                        <h3>Interpretability</h3>
+
+                        <p>
+
+                            Explanation usefulness depends
+                            on the intended audience.
+
+                            A compact feature ranking may
+                            be useful for one task, while
+                            a spatial heatmap may be more
+                            useful for another.
+
+                        </p>
+
+                        <p>
+
+                            Human evaluation can examine
+                            whether users understand an
+                            explanation, identify model
+                            errors or make appropriate
+                            decisions using it.
+
+                        </p>
+
+                        <h3>Sparsity</h3>
+
+                        <p>
+
+                            Sparsity describes the number
+                            of features or regions required
+                            to express an explanation.
+
+                            A smaller explanation may be
+                            easier to understand, but
+                            excessive simplification can
+                            reduce fidelity.
+
+                        </p>
+
+                        <h3>Computational efficiency</h3>
+
+                        <p>
+
+                            Runtime should be measured
+                            alongside the model architecture,
+                            input dimensions, hardware,
+                            sample count and explainer
+                            configuration.
+
+                        </p>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Measurement</th>
+
+                                        <th>Unit</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Generation time</td>
+
+                                        <td>
+
+                                            Seconds per explanation
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Model queries</td>
+
+                                        <td>
+
+                                            Number of evaluated inputs
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Memory usage</td>
+
+                                        <td>MB or GB</td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Explanation size</td>
+
+                                        <td>
+
+                                            Number of features
+                                            or spatial regions
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Sanity checks -->
+
+                    <section id="sanity">
+
+                        <h2>Sanity checks for explanations</h2>
+
+                        <p>
+
+                            Adebayo et al. investigate
+                            whether visual explanations
+                            actually depend on learned
+                            model information.
+
+                            <a href="#ref3">[3]</a>
+
+                        </p>
+
+                        <h3>Model parameter randomization</h3>
+
+                        <p>
+
+                            Compare the explanations from
+                            a trained model with those
+                            obtained after randomizing
+                            its learned parameters.
+
+                        </p>
+
+                        <h3>Data randomization</h3>
+
+                        <p>
+
+                            Compare explanations produced
+                            by a model trained normally
+                            with a model trained using
+                            randomized labels.
+
+                        </p>
+
+                        <p>
+
+                            If an explanation remains
+                            almost identical despite
+                            substantial changes in the
+                            learned model, its usefulness
+                            for model-specific debugging
+                            becomes questionable.
+
+                        </p>
+
+                        <div class="note">
+
+                            Visual similarity by itself
+                            should not be interpreted as
+                            evidence that an explanation
+                            successfully captures learned
+                            model behavior.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Evaluation protocol -->
+
+                    <section id="protocol">
+
+                        <h2>Recommended comparison protocol</h2>
+
+                        <p>
+
+                            A meaningful comparison of
+                            LIME, SHAP and Grad-CAM
+                            requires controlling the
+                            experimental conditions.
+
+                            The following protocol is
+                            proposed for interpreting
+                            and comparing the literature.
+
+                        </p>
+
+                        <div class="protocol">
+
+                            <div class="protocol-step">
+
+                                <h3>1. Define the task</h3>
+
+                                <p>
+
+                                    Select an explanation
+                                    objective and a common
+                                    application domain.
+
+                                </p>
+
+                            </div>
+
+                            <div class="protocol-step">
+
+                                <h3>2. Control the model and data</h3>
+
+                                <p>
+
+                                    Use the same trained
+                                    model, dataset, test
+                                    instances and target
+                                    class when possible.
+
+                                </p>
+
+                            </div>
+
+                            <div class="protocol-step">
+
+                                <h3>3. Align representations</h3>
+
+                                <p>
+
+                                    Establish comparable
+                                    feature or spatial
+                                    representations.
+
+                                    Document transformations
+                                    and normalization choices.
+
+                                </p>
+
+                            </div>
+
+                            <div class="protocol-step">
+
+                                <h3>4. Configure explanation methods</h3>
+
+                                <p>
+
+                                    Record LIME sample count,
+                                    SHAP background data and
+                                    Grad-CAM target layer.
+
+                                </p>
+
+                            </div>
+
+                            <div class="protocol-step">
+
+                                <h3>5. Measure multiple criteria</h3>
+
+                                <p>
+
+                                    Evaluate faithfulness,
+                                    repeatability, robustness
+                                    and computational cost
+                                    using suitable metrics.
+
+                                </p>
+
+                            </div>
+
+                            <div class="protocol-step">
+
+                                <h3>6. Report uncertainty</h3>
+
+                                <p>
+
+                                    Report sample counts,
+                                    repeated runs, aggregate
+                                    measurements and variability
+                                    rather than relying on
+                                    one explanation.
+
+                                </p>
+
+                            </div>
+
+                            <div class="protocol-step">
+
+                                <h3>7. Interpret limitations</h3>
+
+                                <p>
+
+                                    Discuss differences in
+                                    model access, attribution
+                                    granularity and experimental
+                                    assumptions before drawing
+                                    comparative conclusions.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="note">
+
+                            This protocol is a proposed
+                            evaluation framework for our
+                            literature survey.
+
+                            It is not a claim that our
+                            team conducted these experiments.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Research evidence -->
+
+                    <section id="findings">
+
+                        <h2>What the literature tells us</h2>
+
+                        <div class="research-observation">
+
+                            <h3>
+
+                                Faithfulness requires
+                                model-behavior testing
+
+                            </h3>
+
+                            <p>
+
+                                The RISE study evaluates
+                                explanations through
+                                progressive feature removal
+                                and restoration.
+
+                                These experiments illustrate
+                                the importance of measuring
+                                prediction changes rather
+                                than inspecting heatmaps alone.
+
+                                <a href="#ref1">[1]</a>
+
+                            </p>
+
+                        </div>
+
+                        <div class="research-observation">
+
+                            <h3>
+
+                                Stability is not sufficient
+
+                            </h3>
+
+                            <p>
+
+                                Infidelity and sensitivity
+                                examine distinct aspects
+                                of explanation quality.
+
+                                An explanation that remains
+                                constant can perform well
+                                on sensitivity while failing
+                                to provide useful information.
+
+                                <a href="#ref2">[2]</a>
+
+                            </p>
+
+                        </div>
+
+                        <div class="research-observation">
+
+                            <h3>
+
+                                Explanations should reflect
+                                learned model information
+
+                            </h3>
+
+                            <p>
+
+                                Sanity-check experiments
+                                demonstrate the importance
+                                of testing whether saliency
+                                methods respond to changes
+                                in models and training data.
+
+                                <a href="#ref3">[3]</a>
+
+                            </p>
+
+                        </div>
+
+                        <h3>Survey interpretation</h3>
+
+                        <p>
+
+                            These studies support using
+                            complementary evaluation
+                            criteria.
+
+                            A method that performs well
+                            under one measurement should
+                            not automatically be considered
+                            superior across every application
+                            or explanation objective.
+
+                        </p>
+
+                    </section>
+
+                    <!-- References -->
+
+                    <section id="references">
+
+                        <h2>References</h2>
+
+                        <ol class="references">
+
+                            <li id="ref1">
+
+                                Petsiuk, V., Das, A.,
+                                &amp; Saenko, K. (2018).
+
+                                <em>
+
+                                    RISE: Randomized Input
+                                    Sampling for Explanation
+                                    of Black-box Models.
+
+                                </em>
+
+                                British Machine Vision
+                                Conference (BMVC).
+
+                                <a href="https://arxiv.org/abs/1806.07421"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref2">
+
+                                Yeh, C.-K., Hsieh, C.-Y.,
+                                Suggala, A. S., Inouye, D. I.,
+                                &amp; Ravikumar, P. (2019).
+
+                                <em>
+
+                                    On the (In)fidelity and
+                                    Sensitivity of Explanations.
+
+                                </em>
+
+                                NeurIPS.
+
+                                <a href="https://arxiv.org/abs/1901.09392"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref3">
+
+                                Adebayo, J., Gilmer, J.,
+                                Muelly, M., Goodfellow, I.,
+                                Hardt, M., &amp; Kim, B.
+                                (2018).
+
+                                <em>
+
+                                    Sanity Checks for
+                                    Saliency Maps.
+
+                                </em>
+
+                                NeurIPS.
+
+                                <a href="https://arxiv.org/abs/1810.03292"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                        </ol>
+
+                    </section>
+
+                    <div class="page-navigation">
+
+                        <a class="btn btn-secondary"
+                           href="index.html">
+
+                            ← Overview
+
+                        </a>
+
+                        <a class="btn"
+                           href="comparison.html">
+
+                            Comparative analysis →
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Section navigation -->
+
+                <nav class="toc"
+                     aria-label="On this page">
+
+                    <strong>On this page</strong>
+
+                    <a href="#overview">
+                        Overview
+                    </a>
+
+                    <a href="#criteria">
+                        Evaluation criteria
+                    </a>
+
+                    <a href="#faithfulness">
+                        Faithfulness
+                    </a>
+
+                    <a href="#demo">
+                        Interactive example
+                    </a>
+
+                    <a href="#fidelity">
+                        Local fidelity
+                    </a>
+
+                    <a href="#stability">
+                        Stability and robustness
+                    </a>
+
+                    <a href="#localization">
+                        Localization
+                    </a>
+
+                    <a href="#practical">
+                        Practical quality
+                    </a>
+
+                    <a href="#sanity">
+                        Sanity checks
+                    </a>
+
+                    <a href="#protocol">
+                        Comparison protocol
+                    </a>
+
+                    <a href="#findings">
+                        Research findings
+                    </a>
+
+                    <a href="#references">
+                        References
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                <a href="about.html">
+
+                    Team contributions and AI disclosure
+
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Interactive evaluation demonstration -->
+
+    <script>
+
+        const byId = id =>
+            document.getElementById(id);
+
+
+        // Synthetic feature weights.
+
+        const weights = [
+            3.2,
+            2.0,
+            1.3,
+            0.8,
+            0.3,
+            0.1
+        ];
+
+        const featureNames = [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+        ];
+
+        const n = weights.length;
+
+        let randomOrder = [2, 5, 0, 3, 1, 4];
+
+
+        // Synthetic prediction function.
+
+        function predict(features) {
+
+            const score = features.reduce(
+
+                (sum, value, i) =>
+
+                    sum + weights[i] * value,
+
+                -3.8
+
+            );
+
+            return 1 / (1 + Math.exp(-score));
+
+        }
+
+
+        // Select the feature modification order.
+
+        function getOrder() {
+
+            const choice =
+                byId("ranking").value;
+
+            if (choice === "reverse") {
+
+                return [5, 4, 3, 2, 1, 0];
+
+            }
+
+            if (choice === "random") {
+
+                return [...randomOrder];
+
+            }
+
+            return [0, 1, 2, 3, 4, 5];
+
+        }
+
+
+        // Calculate deletion and insertion curves.
+
+        function calculateCurves(order, baseline) {
+
+            const deletionInput =
+                Array(n).fill(1);
+
+            const insertionInput =
+                Array(n).fill(baseline);
+
+            const deletion = [
+                predict(deletionInput)
+            ];
+
+            const insertion = [
+                predict(insertionInput)
+            ];
+
+            order.forEach(index => {
+
+                deletionInput[index] = baseline;
+
+                insertionInput[index] = 1;
+
+                deletion.push(
+                    predict(deletionInput)
+                );
+
+                insertion.push(
+                    predict(insertionInput)
+                );
+
+            });
+
+            return {
+                deletion,
+                insertion
+            };
+
+        }
+
+
+        // Trapezoidal integration.
+
+        function calculateAUC(values) {
+
+            let area = 0;
+
+            const step =
+                1 / (values.length - 1);
+
+            for (
+                let i = 0;
+                i < values.length - 1;
+                i++
+            ) {
+
+                area +=
+
+                    ((values[i] +
+                      values[i + 1]) / 2)
+
+                    * step;
+
+            }
+
+            return area;
+
+        }
+
+
+        // Create SVG elements.
+
+        function svgElement(name, attributes) {
+
+            const element =
+
+                document.createElementNS(
+
+                    "http://www.w3.org/2000/svg",
+
+                    name
+
+                );
+
+            Object.entries(attributes)
+                .forEach(([key, value]) => {
+
+                    element.setAttribute(
+                        key,
+                        value
+                    );
+
+                });
+
+            return element;
+
+        }
+
+
+        // Draw the interactive graph.
+
+        function drawChart(deletion, insertion) {
+
+            const svg =
+                byId("evaluation-chart");
+
+            svg.replaceChildren();
+
+            const left = 55;
+
+            const top = 20;
+
+            const width = 440;
+
+            const height = 200;
+
+
+            // Chart background.
+
+            svg.appendChild(
+
+                svgElement("rect", {
+
+                    width: 520,
+
+                    height: 280,
+
+                    fill: "#ffffff",
+
+                    rx: 5
+
+                })
+
+            );
+
+
+            // Horizontal grid and score labels.
+
+            for (let i = 0; i <= 4; i++) {
+
+                const value = i / 4;
+
+                const y =
+                    top + height -
+                    value * height;
+
+                svg.appendChild(
+
+                    svgElement("line", {
+
+                        x1: left,
+
+                        x2: left + width,
+
+                        y1: y,
+
+                        y2: y,
+
+                        stroke: "#e5ddd4"
+
+                    })
+
+                );
+
+                const label =
+                    svgElement("text", {
+
+                        x: left - 10,
+
+                        y: y + 4,
+
+                        "text-anchor": "end",
+
+                        "font-size": 11,
+
+                        fill: "#695d53"
+
+                    });
+
+                label.textContent =
+                    value.toFixed(2);
+
+                svg.appendChild(label);
+
+            }
+
+
+            // Horizontal axis labels.
+
+            for (let i = 0; i <= n; i++) {
+
+                const x =
+                    left + i / n * width;
+
+                const label =
+                    svgElement("text", {
+
+                        x: x,
+
+                        y: 240,
+
+                        "text-anchor": "middle",
+
+                        "font-size": 11,
+
+                        fill: "#695d53"
+
+                    });
+
+                label.textContent = i;
+
+                svg.appendChild(label);
+
+            }
+
+
+            // Draw axes.
+
+            svg.appendChild(
+
+                svgElement("path", {
+
+                    d:
+
+                        "M" + left + " " + top +
+
+                        "V" + (top + height) +
+
+                        "H" + (left + width),
+
+                    fill: "none",
+
+                    stroke: "#9c8976",
+
+                    "stroke-width": 1.5
+
+                })
+
+            );
+
+
+            // Draw deletion and insertion lines.
+
+            function drawLine(values, color) {
+
+                const points = values.map(
+
+                    (value, i) =>
+
+                        [
+
+                            left + i / n * width,
+
+                            top + height -
+                            value * height
+
+                        ].join(",")
+
+                ).join(" ");
+
+                svg.appendChild(
+
+                    svgElement("polyline", {
+
+                        points: points,
+
+                        fill: "none",
+
+                        stroke: color,
+
+                        "stroke-width": 3,
+
+                        "stroke-linejoin": "round"
+
+                    })
+
+                );
+
+
+                // Draw data points.
+
+                values.forEach((value, i) => {
+
+                    svg.appendChild(
+
+                        svgElement("circle", {
+
+                            cx:
+                                left + i / n * width,
+
+                            cy:
+                                top + height -
+                                value * height,
+
+                            r: 4,
+
+                            fill: color,
+
+                            stroke: "#ffffff",
+
+                            "stroke-width": 1
+
+                        })
+
+                    );
+
+                });
+
+            }
+
+            drawLine(deletion, "#b26c59");
+
+            drawLine(insertion, "#65836c");
+
+
+            // Axis titles.
+
+            const xLabel =
+                svgElement("text", {
+
+                    x: 275,
+
+                    y: 265,
+
+                    "text-anchor": "middle",
+
+                    "font-size": 12,
+
+                    fill: "#51443a"
+
+                });
+
+            xLabel.textContent =
+                "Number of features changed";
+
+            svg.appendChild(xLabel);
+
+            const yLabel =
+                svgElement("text", {
+
+                    x: 14,
+
+                    y: 120,
+
+                    transform: "rotate(-90 14 120)",
+
+                    "text-anchor": "middle",
+
+                    "font-size": 12,
+
+                    fill: "#51443a"
+
+                });
+
+            yLabel.textContent =
+                "Model score";
+
+            svg.appendChild(yLabel);
+
+        }
+
+
+        // Display the feature order.
+
+        function drawOrder(order) {
+
+            const container =
+                byId("feature-order");
+
+            container.replaceChildren();
+
+            order.forEach(index => {
+
+                const token =
+                    document.createElement("span");
+
+                token.className =
+                    "feature-token";
+
+                token.textContent =
+
+                    featureNames[index] +
+
+                    " (" + weights[index] + ")";
+
+                container.appendChild(token);
+
+            });
+
+        }
+
+
+        // Display all calculated model scores.
+
+        function drawTable(deletion, insertion) {
+
+            const body =
+                byId("curve-table");
+
+            body.replaceChildren();
+
+            for (let i = 0; i <= n; i++) {
+
+                const row =
+                    document.createElement("tr");
+
+                const values = [
+
+                    i,
+
+                    deletion[i].toFixed(4),
+
+                    insertion[i].toFixed(4)
+
+                ];
+
+                values.forEach(value => {
+
+                    const cell =
+                        document.createElement("td");
+
+                    cell.textContent = value;
+
+                    row.appendChild(cell);
+
+                });
+
+                body.appendChild(row);
+
+            }
+
+        }
+
+
+        // Update the demonstration.
+
+        function update() {
+
+            const baseline =
+                Number(byId("baseline").value);
+
+            const order = getOrder();
+
+            const curves =
+                calculateCurves(order, baseline);
+
+            const deletionAUC =
+                calculateAUC(curves.deletion);
+
+            const insertionAUC =
+                calculateAUC(curves.insertion);
+
+            byId("deletion-auc").textContent =
+                deletionAUC.toFixed(4);
+
+            byId("insertion-auc").textContent =
+                insertionAUC.toFixed(4);
+
+            drawOrder(order);
+
+            drawChart(
+                curves.deletion,
+                curves.insertion
+            );
+
+            drawTable(
+                curves.deletion,
+                curves.insertion
+            );
+
+            const choice =
+                byId("ranking").value;
+
+            let message;
+
+            if (choice === "correct") {
+
+                message =
+
+                    "Changing the strongest supportive " +
+
+                    "features first causes faster " +
+
+                    "prediction changes in this " +
+
+                    "synthetic model. Compare these " +
+
+                    "AUC values with the reverse ranking.";
+
+            } else if (choice === "reverse") {
+
+                message =
+
+                    "Changing the weakest features " +
+
+                    "first produces slower prediction " +
+
+                    "changes in this example. The more " +
+
+                    "important features are modified later.";
+
+            } else {
+
+                message =
+
+                    "Random ordering may change strong " +
+
+                    "or weak features at different stages. " +
+
+                    "Generate another ranking to observe " +
+
+                    "the effect on the curves.";
+
+            }
+
+            byId("interpretation").textContent =
+                message;
+
+        }
+
+
+        // Generate a random feature permutation.
+
+        function shuffle() {
+
+            randomOrder = Array.from(
+
+                { length: n },
+
+                (_, i) => i
+
+            );
+
+            for (let i = n - 1; i > 0; i--) {
+
+                const j =
+
+                    Math.floor(
+
+                        Math.random() * (i + 1)
+
+                    );
+
+                [randomOrder[i], randomOrder[j]] =
+
+                    [randomOrder[j], randomOrder[i]];
+
+            }
+
+            byId("ranking").value = "random";
+
+            update();
+
+        }
+
+
+        // Connect controls.
+
+        byId("ranking")
+            .addEventListener(
+                "change",
+                update
+            );
+
+        byId("baseline")
+            .addEventListener(
+                "change",
+                update
+            );
+
+        byId("shuffle")
+            .addEventListener(
+                "click",
+                shuffle
+            );
+
+        byId("reset")
+            .addEventListener(
+
+                "click",
+
+                () => {
+
+                    byId("ranking").value =
+                        "correct";
+
+                    byId("baseline").value =
+                        "0";
+
+                    randomOrder =
+                        [2, 5, 0, 3, 1, 4];
+
+                    update();
+
+                }
+
+            );
+
+
+        // Initialize the page.
+
+        update();
+
+    </script>
+
+</body>
+
+</html>

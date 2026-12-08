@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>About the Project | XAI Research</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
+        </a>
+
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Overview</a>
+
+            <details open>
+
+                <summary>Explanation Methods</summary>
+
+                <a href="lime.html">LIME</a>
+                <a href="shap.html">SHAP</a>
+                <a href="gradcam.html">Grad-CAM</a>
+
+            </details>
+
+            <p class="nav-label">Research</p>
+
+            <a href="papers.html">
+                Research Papers
+            </a>
+
+            <a href="evaluation.html">
+                Evaluation Metrics
+            </a>
+
+            <a href="comparison.html">
+                Comparative Analysis
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
+            </p>
+
+            <details>
+
+                <summary>Resources</summary>
+
+                <a href="resources.html#software">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks">
+                    Benchmarks
+                </a>
+
+            </details>
+
+            <a href="about.html"
+               aria-current="page">
+
+                About the Project
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+            Literature survey
+            <br>
+            Fall 2026 · CSE 6324
+        </div>
+
+    </aside>
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+                ☰ Menu
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
+
+        </header>
+
+        <main id="main" class="container">
+
+            <header class="article-header">
+
+                <p class="breadcrumb">
+
+                    <a href="index.html">Overview</a>
+
+                    / About the Project
+
+                </p>
+
+                <h1>About our research</h1>
+
+                <p class="lead">
+
+                    Evaluating Explainable AI Methods:
+                    A Comparative Study of LIME,
+                    SHAP, and Grad-CAM.
+
+                </p>
+
+                <p class="muted">
+
+                    The University of Texas at Arlington
+                    <br>
+                    CSE 6324 — Trustworthy AI
+                    <br>
+                    Fall 2026
+
+                </p>
+
+            </header>
+
+            <div class="article-layout">
+
+                <article class="article-body">
+
+                    <section id="background">
+
+                        <h2>Project background</h2>
+
+                        <p>
+
+                            Machine learning models are
+                            increasingly used in applications
+                            where understanding individual
+                            predictions is important.
+
+                            However, complex models can be
+                            difficult to interpret.
+
+                        </p>
+
+                        <p>
+
+                            This literature survey examines
+                            three widely used explainable
+                            AI methods: LIME, SHAP,
+                            and Grad-CAM.
+
+                            Our focus is on understanding
+                            their technical foundations,
+                            evaluation approaches,
+                            strengths and limitations.
+
+                        </p>
+
+                        <p>
+
+                            The project also investigates
+                            whether explanations provide
+                            reliable information about
+                            the behavior of a model.
+
+                        </p>
+
+                    </section>
+
+                    <section id="objectives">
+
+                        <h2>Research objectives</h2>
+
+                        <ol>
+
+                            <li>
+                                Understand the technical
+                                foundations of LIME,
+                                SHAP and Grad-CAM.
+                            </li>
+
+                            <li>
+                                Identify important
+                                explanation evaluation
+                                criteria.
+                            </li>
+
+                            <li>
+                                Compare explanation methods
+                                using published research.
+                            </li>
+
+                            <li>
+                                Investigate the limitations
+                                of existing evaluation
+                                approaches.
+                            </li>
+
+                            <li>
+                                Identify relevant software,
+                                datasets and benchmarks.
+                            </li>
+
+                            <li>
+                                Examine open problems in
+                                trustworthy explainable AI.
+                            </li>
+
+                        </ol>
+
+                    </section>
+
+                    <section id="methodology">
+
+                        <h2>Research methodology</h2>
+
+                        <p>
+
+                            Our project follows a
+                            literature-based comparative
+                            research approach.
+
+                            We selected 20 research papers
+                            covering foundational methods,
+                            evaluation techniques,
+                            comparative studies and
+                            explanation reliability.
+
+                        </p>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Research stage</th>
+                                        <th>Description</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Literature selection</td>
+
+                                        <td>
+
+                                            Identify relevant
+                                            foundational and
+                                            comparative research
+                                            publications.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Technical analysis</td>
+
+                                        <td>
+
+                                            Examine mathematical
+                                            foundations, algorithm
+                                            behavior and explanation
+                                            representations.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Evidence extraction</td>
+
+                                        <td>
+
+                                            Record methodologies,
+                                            datasets, models,
+                                            evaluation criteria,
+                                            findings and limitations.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Comparative synthesis</td>
+
+                                        <td>
+
+                                            Identify similarities,
+                                            differences and trade-offs
+                                            across explanation methods.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Research gaps</td>
+
+                                        <td>
+
+                                            Examine unresolved
+                                            challenges and possible
+                                            future research directions.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Website development</td>
+
+                                        <td>
+
+                                            Organize the findings
+                                            into an accessible
+                                            research website.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="note">
+
+                            This study is a literature survey,
+                            not a systematic review following
+                            a registered review protocol.
+
+                            Comparative findings are drawn
+                            from published research rather
+                            than newly conducted experiments.
+
+                        </div>
+
+                    </section>
+
+                    <section id="team">
+
+                        <h2>Team contributions</h2>
+
+                        <p>
+
+                            The project is organized as
+                            a collaborative literature
+                            survey with research and
+                            website development.
+
+                        </p>
+
+                        <div class="card-grid">
+
+                            <article class="glass-card">
+
+                                <span class="card-label">
+                                    Team Member 1
+                                </span>
+
+                                <h3>Saranya Reddy Pulicherla</h3>
+
+
+                                <ul>
+
+                                    <li>
+                                        Project scope and
+                                        research objectives
+                                    </li>
+
+                                    <li>
+                                        LIME technical analysis
+                                    </li>
+
+                                    <li>
+                                        SHAP technical analysis
+                                    </li>
+
+                                    <li>
+                                        Evaluation methodology
+                                    </li>
+
+                                    <li>
+                                        Software and dataset research
+                                    </li>
+
+                                    <li>
+                                        Ten research paper summaries
+                                    </li>
+
+                                    <li>
+                                        Website design and
+                                        shared stylesheet
+                                    </li>
+
+                                    <li>
+                                        Homepage and technical pages
+                                    </li>
+
+                                    <li>
+                                        Comparative analysis draft
+                                    </li>
+                                    <li>
+                                       Completion and integration of the
+                                       Grad-CAM webpage, research library
+                                       and research gaps webpage.
+                                    </li>
+
+                                </ul>
+
+                            </article>
+
+                            <article class="glass-card">
+
+                                <span class="card-label">
+                                    Team Member 2
+                                </span>
+
+                                <h3>Sharon Shirley Gaddam</h3>
+                                <ul>
+                                   <li> 
+                                      Research paper collection for 
+                                      the literature survey.
+                                   </li>
+                                   <li>
+                                       Grad-CAM and Grad-CAM++ research
+                                   </li>
+                                   <li>
+                                      Explanation evaluation metrics research
+                                   </li>
+                                   <li>
+                                      Comparative analysis of XAI methods
+                                   </li>
+                                   <li>
+                                       Research findings and interpretation
+                                   </li>
+                                   <li>
+                                       Research gaps identification
+                                   </li>
+                                 </ul>
+                            </article>
+
+                        </div>
+
+                        <h3>Shared responsibilities</h3>
+
+                        <ul>
+
+                            <li>
+                                Review research findings
+                                and comparative conclusions.
+                            </li>
+
+                            <li>
+                                Verify citations and
+                                publication details.
+                            </li>
+
+                            <li>
+                                Integrate and test
+                                website components.
+                            </li>
+
+                            <li>
+                                Prepare presentation materials.
+                            </li>
+
+                            <li>
+                                Participate in the final
+                                presentation and discussion.
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+                    <section id="ai-disclosure">
+
+                        <h2>AI usage disclosure</h2>
+
+                        <div class="content-box">
+
+                            <h3>Tool used</h3>
+
+                            <p>
+                                OpenAI ChatGPT
+                            </p>
+
+                            <h3>Purpose of AI assistance</h3>
+
+                            <ul>
+
+                              
+                                <li>
+                                    Explaining technical
+                                    concepts and mathematical
+                                    formulations.
+                                </li>
+
+                                <li>
+                                    Developing conceptual
+                                    diagrams and examples.
+                                </li>
+
+                                <li>
+                                    Improving content
+                                    organization and readability.
+                                </li>
+
+                                
+                            </ul>
+
+                           
+                        </div>
+
+                        <p>
+
+                            AI-generated explanations
+                            and summaries are not treated
+                            as independent research evidence.
+
+                            Published research papers are
+                            the primary sources for the
+                            literature survey.
+
+                        </p>
+
+                        <p>
+
+                            The interactive demonstrations
+                            use synthetic prediction functions
+                            to illustrate technical concepts.
+
+                            Their outputs are educational
+                            examples and are not presented
+                            as published experimental results.
+
+                        </p>
+
+   
+                    <h3>Verification and human oversight</h3>
+                        <p>Published comparison values were transcribed from source tables. Static website checks covered internal links and JavaScript syntax.</p>
+                    </section>
+
+                    <section id="limitations">
+
+                        <h2>Study limitations</h2>
+
+                        <ul>
+
+                            <li>
+
+                                The project does not perform
+                                a new experimental comparison
+                                of the three explanation methods.
+
+                            </li>
+
+                            <li>
+
+                                Published studies use different
+                                datasets, model architectures
+                                and evaluation configurations.
+
+                            </li>
+
+                            <li>
+
+                                Numerical findings cannot
+                                always be compared directly
+                                across independent studies.
+
+                            </li>
+
+                            <li>
+
+                                The selected literature
+                                does not cover every available
+                                explanation method.
+
+                            </li>
+
+                            <li>
+
+                                Website demonstrations
+                                simplify the underlying
+                                algorithms for educational
+                                purposes.
+
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+                    <section id="source-code">
+
+                        <h2>Website implementation</h2>
+
+                        <p>
+
+                            The research website is developed
+                            using HTML, CSS and JavaScript.
+
+                            A shared stylesheet and page
+                            template maintain consistency
+                            across website sections.
+
+                        </p>
+
+                        <p>
+
+                            Interactive demonstrations
+                            execute directly in the browser
+                            without requiring a separate
+                            backend server.
+
+                        </p>
+
+                        <a class="btn btn-secondary"
+                           href="https://github.com/saranyareddy28/Trustworthy-AI-XAI"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            GitHub source repository ↗
+
+                        </a>
+
+                    </section>
+
+                    <div class="page-navigation">
+
+                        <a class="btn btn-secondary"
+                           href="index.html">
+
+                            ← Overview
+
+                        </a>
+
+                        <a class="btn"
+                           href="papers.html">
+
+                            Research library →
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <nav class="toc"
+                     aria-label="On this page">
+
+                    <strong>On this page</strong>
+
+                    <a href="#background">
+                        Project background
+                    </a>
+
+                    <a href="#objectives">
+                        Research objectives
+                    </a>
+
+                    <a href="#methodology">
+                        Methodology
+                    </a>
+
+                    <a href="#team">
+                        Team contributions
+                    </a>
+
+                    <a href="#ai-disclosure">
+                        AI usage disclosure
+                    </a>
+
+                    <a href="#limitations">
+                        Study limitations
+                    </a>
+
+                    <a href="#source-code">
+                        Website implementation
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                The University of Texas at Arlington
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

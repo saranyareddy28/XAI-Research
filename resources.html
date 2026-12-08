@@ -1,0 +1,1803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Resources | XAI Research</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .resource-controls {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .resource-controls input,
+        .resource-controls select {
+            width: 100%;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            color: var(--ink);
+            background: white;
+        }
+
+        .resource-controls label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .resource-section {
+            margin: 35px 0;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 16px;
+        }
+
+        .resource-card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 10px #4d332808;
+            transition: box-shadow 0.2s;
+        }
+
+        .resource-card:hover {
+            box-shadow: 0 5px 18px #4d332814;
+        }
+
+        .resource-card h3 {
+            color: var(--ink);
+            font-size: 1.4rem;
+            margin: 10px 0;
+        }
+
+        .resource-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .resource-type {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .resource-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 8px 0 15px;
+        }
+
+        .resource-tag {
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--side);
+            border: 1px solid #e6dbcf;
+            color: var(--accent);
+            font-size: 11px;
+        }
+
+        .resource-usage {
+            border-top: 1px solid #e8dfd5;
+            padding-top: 12px;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .resource-links a {
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .resource-links a:hover {
+            text-decoration: underline;
+        }
+
+        .result-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e8dfd5;
+            padding-bottom: 15px;
+        }
+
+        .result-count {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .empty-state {
+            padding: 35px;
+            border: 1px dashed var(--line);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--muted);
+            margin: 25px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 700px) {
+
+            .resource-controls {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
+
+    <!-- Common sidebar -->
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
+        </a>
+
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">
+                Overview
+            </a>
+
+            <details open>
+
+                <summary>
+                    Explanation Methods
+                </summary>
+
+                <a href="lime.html">LIME</a>
+
+                <a href="shap.html">SHAP</a>
+
+                <a href="gradcam.html">Grad-CAM</a>
+
+            </details>
+
+            <p class="nav-label">
+                Research
+            </p>
+
+            <a href="papers.html">
+                Research Papers
+            </a>
+
+            <a href="evaluation.html">
+                Evaluation Metrics
+            </a>
+
+            <a href="comparison.html">
+                Comparative Analysis
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
+            </p>
+
+            <details open>
+
+                <summary>Resources</summary>
+
+                <a href="resources.html#software"
+                   class="resource-nav">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets"
+                   class="resource-nav">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks"
+                   class="resource-nav">
+                    Benchmarks
+                </a>
+
+            </details>
+
+            <a href="about.html">
+                About the Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+
+            Literature survey
+
+            <br>
+
+            Fall 2026 · CSE 6324
+
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+
+                ☰ Menu
+
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
+
+        </header>
+
+        <main id="main" class="container">
+
+            <header class="article-header">
+
+                <p class="breadcrumb">
+
+                    <a href="index.html">
+                        Overview
+                    </a>
+
+                    / Technical Resources
+
+                </p>
+
+                <h1>Research resources</h1>
+
+                <p class="lead">
+
+                    Software libraries, public datasets
+                    and evaluation benchmarks for
+                    explainable artificial intelligence.
+
+                </p>
+
+                <p class="muted">
+
+                    This directory provides starting points
+                    for researchers interested in implementing
+                    explanation methods or investigating
+                    explanation quality.
+
+                </p>
+
+            </header>
+
+            <!-- Resource statistics -->
+
+            <div class="stats">
+
+                <div>
+
+                    <strong>6</strong>
+
+                    <span>Software libraries</span>
+
+                </div>
+
+                <div>
+
+                    <strong>3</strong>
+
+                    <span>Public datasets</span>
+
+                </div>
+
+                <div>
+
+                    <strong>4</strong>
+
+                    <span>Benchmarks and protocols</span>
+
+                </div>
+
+            </div>
+
+            <!-- Search and filter -->
+
+            <section class="section-space"
+                     id="directory">
+
+                <h2>Resource directory</h2>
+
+                <div class="resource-controls">
+
+                    <div>
+
+                        <label for="resource-search">
+                            Search resources
+                        </label>
+
+                        <input type="search"
+                               id="resource-search"
+                               placeholder="Search LIME, images, faithfulness...">
+
+                    </div>
+
+                    <div>
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select id="category">
+
+                            <option value="all">
+                                All categories
+                            </option>
+
+                            <option value="software">
+                                Software
+                            </option>
+
+                            <option value="datasets">
+                                Datasets
+                            </option>
+
+                            <option value="benchmarks">
+                                Benchmarks
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <label for="modality">
+                            Data modality
+                        </label>
+
+                        <select id="modality">
+
+                            <option value="all">
+                                All modalities
+                            </option>
+
+                            <option value="tabular">
+                                Tabular
+                            </option>
+
+                            <option value="image">
+                                Images
+                            </option>
+
+                            <option value="text">
+                                Text
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="result-toolbar">
+
+                    <span id="result-count"
+                          class="result-count"
+                          aria-live="polite">
+
+                        Showing 13 resources
+
+                    </span>
+
+                    <button class="btn btn-secondary"
+                            type="button"
+                            id="clear-filters">
+
+                        Clear filters
+
+                    </button>
+
+                </div>
+
+                <!-- Software section -->
+
+                <section class="resource-section"
+                         id="software">
+
+                    <h2>Software and libraries</h2>
+
+                    <p class="muted">
+
+                        Implementations for generating
+                        and evaluating explanations.
+
+                    </p>
+
+                    <div class="resource-grid"
+                         id="software-grid">
+
+                    </div>
+
+                </section>
+
+                <!-- Dataset section -->
+
+                <section class="resource-section"
+                         id="datasets">
+
+                    <h2>Datasets</h2>
+
+                    <p class="muted">
+
+                        Representative datasets for
+                        investigating model explanations
+                        across different tasks.
+
+                    </p>
+
+                    <div class="resource-grid"
+                         id="datasets-grid">
+
+                    </div>
+
+                </section>
+
+                <!-- Benchmark section -->
+
+                <section class="resource-section"
+                         id="benchmarks">
+
+                    <h2>Benchmarks and evaluation protocols</h2>
+
+                    <p class="muted">
+
+                        Research frameworks for measuring
+                        different aspects of explanation
+                        quality under defined conditions.
+
+                    </p>
+
+                    <div class="resource-grid"
+                         id="benchmarks-grid">
+
+                    </div>
+
+                </section>
+
+                <div class="empty-state"
+                     id="empty-state"
+                     hidden>
+
+                    <h3>No matching resources</h3>
+
+                    <p>
+
+                        Try another keyword or
+                        change the selected filters.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Selecting resources -->
+
+            <section class="section-space"
+                     id="selection">
+
+                <h2>Which resources should we use?</h2>
+
+                <p>
+
+                    Selecting appropriate tools depends
+                    on the model architecture, the data
+                    modality and the explanation objective.
+
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Research task</th>
+
+                                <th>Suggested resources</th>
+
+                                <th>Reason</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    Explain a tabular classifier
+                                </td>
+
+                                <td>
+                                    LIME, SHAP, Adult Income
+                                </td>
+
+                                <td>
+
+                                    Investigate feature-level
+                                    explanations for structured
+                                    inputs.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    Explain CNN predictions
+                                </td>
+
+                                <td>
+                                    PyTorch Grad-CAM, Captum,
+                                    ImageNet
+                                </td>
+
+                                <td>
+
+                                    Generate spatial explanations
+                                    for supported vision models.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    Compare three image
+                                    explanation methods
+                                </td>
+
+                                <td>
+
+                                    Image LIME, an appropriate
+                                    SHAP image explainer,
+                                    Grad-CAM, ImageNet
+
+                                </td>
+
+                                <td>
+
+                                    Provides a common image
+                                    classification setting
+                                    for comparative analysis.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    Evaluate visual localization
+                                </td>
+
+                                <td>
+                                    MS COCO, Quantus
+                                </td>
+
+                                <td>
+
+                                    Object annotations can
+                                    support spatial overlap
+                                    measurements.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    Evaluate explanation
+                                    faithfulness
+                                </td>
+
+                                <td>
+                                    Quantus, M4, ROAR
+                                </td>
+
+                                <td>
+
+                                    Provides complementary
+                                    metrics and experimental
+                                    protocols.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    Study text explanations
+                                </td>
+
+                                <td>
+                                    Text LIME, SHAP, ERASER
+                                </td>
+
+                                <td>
+
+                                    Investigate feature
+                                    attributions and
+                                    human-annotated rationales.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="note">
+
+                    These are suggested research combinations,
+                    not configurations experimentally tested
+                    by our team.
+
+                    Compatibility with the selected model,
+                    explainer and evaluation metric must
+                    be established before use.
+
+                </div>
+
+            </section>
+
+            <!-- Reproducibility -->
+
+            <section class="section-space"
+                     id="reproducibility">
+
+                <h2>Reproducibility considerations</h2>
+
+                <p>
+
+                    Using a public dataset or software
+                    library does not automatically make
+                    a comparison reproducible.
+
+                    Researchers should document the
+                    settings that influence the generated
+                    explanations.
+
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Component</th>
+
+                                <th>Information to record</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>Model</td>
+
+                                <td>
+
+                                    Architecture, training
+                                    procedure, checkpoint
+                                    and prediction target.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Dataset</td>
+
+                                <td>
+
+                                    Version, split,
+                                    preprocessing and
+                                    evaluated sample count.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>LIME</td>
+
+                                <td>
+
+                                    Perturbation strategy,
+                                    sample count, kernel
+                                    width and random seed.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>SHAP</td>
+
+                                <td>
+
+                                    Explainer variant,
+                                    background dataset,
+                                    masking strategy and
+                                    model output space.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Grad-CAM</td>
+
+                                <td>
+
+                                    Target layer,
+                                    target class and
+                                    heatmap normalization.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Evaluation</td>
+
+                                <td>
+
+                                    Metric implementation,
+                                    replacement baseline,
+                                    attribution representation
+                                    and aggregation strategy.
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Environment</td>
+
+                                <td>
+
+                                    Hardware, Python version,
+                                    library versions and
+                                    runtime measurement
+                                    procedure.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Research scope -->
+
+            <section class="section-space">
+
+                <h2>How these resources relate to our survey</h2>
+
+                <p>
+
+                    Our literature survey focuses on
+                    comparing LIME, SHAP and Grad-CAM
+                    through published research.
+
+                    The resources listed here identify
+                    available implementations, datasets
+                    and evaluation frameworks that can
+                    support further investigation.
+
+                </p>
+
+                <p>
+
+                    We do not claim to have trained
+                    new models, downloaded every dataset
+                    or executed all listed benchmarks.
+
+                    The interactive demonstrations on
+                    this website are separate educational
+                    examples using synthetic data.
+
+                </p>
+
+                <p>
+
+                    Readers should consult the original
+                    documentation, research papers and
+                    applicable dataset licenses before
+                    conducting new experiments.
+
+                </p>
+
+                <a href="evaluation.html"
+                   class="btn btn-secondary">
+
+                    Evaluation framework →
+
+                </a>
+
+            </section>
+
+            <div class="page-navigation">
+
+                <a class="btn btn-secondary"
+                   href="index.html">
+
+                    ← Overview
+
+                </a>
+
+                <a class="btn"
+                   href="papers.html">
+
+                    Research library →
+
+                </a>
+
+            </div>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                <a href="about.html">
+
+                    Team contributions and AI disclosure
+
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Resource directory JavaScript -->
+
+    <script>
+
+        // Resource information and official links.
+
+        const resources = [
+
+            {
+                name: "LIME",
+
+                category: "software",
+
+                type: "Explanation library",
+
+                modalities: [
+                    "tabular",
+                    "image",
+                    "text"
+                ],
+
+                description:
+                    "Python implementation of local " +
+                    "surrogate explanations for " +
+                    "individual model predictions.",
+
+                usage:
+                    "Generate local feature, word " +
+                    "or superpixel explanations.",
+
+                links: [
+
+                    {
+                        label: "Source code",
+
+                        url:
+                            "https://github.com/marcotcr/lime"
+                    },
+
+                    {
+                        label: "Documentation",
+
+                        url:
+                            "https://marcotcr.github.io/lime/"
+                    }
+
+                ]
+            },
+
+            {
+                name: "SHAP",
+
+                category: "software",
+
+                type: "Feature attribution library",
+
+                modalities: [
+                    "tabular",
+                    "image",
+                    "text"
+                ],
+
+                description:
+                    "Python library providing Shapley-based " +
+                    "feature attribution methods and " +
+                    "explanation visualizations.",
+
+                usage:
+                    "Investigate local feature contributions " +
+                    "and aggregate them for global analysis.",
+
+                links: [
+
+                    {
+                        label: "Source code",
+
+                        url:
+                            "https://github.com/shap/shap"
+                    },
+
+                    {
+                        label: "Documentation",
+
+                        url:
+                            "https://shap.readthedocs.io/"
+                    }
+
+                ]
+            },
+
+            {
+                name: "PyTorch Grad-CAM",
+
+                category: "software",
+
+                type: "Visual explanation library",
+
+                modalities: [
+                    "image"
+                ],
+
+                description:
+                    "PyTorch implementations of Grad-CAM " +
+                    "and related class activation mapping " +
+                    "methods.",
+
+                usage:
+                    "Generate spatial heatmaps for " +
+                    "supported computer vision models.",
+
+                links: [
+
+                    {
+                        label: "Source code and examples",
+
+                        url:
+                            "https://github.com/jacobgil/pytorch-grad-cam"
+                    }
+
+                ]
+            },
+
+            {
+                name: "Captum",
+
+                category: "software",
+
+                type: "PyTorch interpretability library",
+
+                modalities: [
+                    "tabular",
+                    "image",
+                    "text"
+                ],
+
+                description:
+                    "Provides attribution methods for " +
+                    "PyTorch models, including LIME, " +
+                    "KernelSHAP and LayerGradCam.",
+
+                usage:
+                    "Investigate model explanations within " +
+                    "a common PyTorch environment.",
+
+                links: [
+
+                    {
+                        label: "Official documentation",
+
+                        url:
+                            "https://captum.ai/"
+                    },
+
+                    {
+                        label: "API reference",
+
+                        url:
+                            "https://captum.ai/api/"
+                    }
+
+                ]
+            },
+
+            {
+                name: "Quantus",
+
+                category: "software",
+
+                type: "Explanation evaluation toolkit",
+
+                modalities: [
+                    "tabular",
+                    "image",
+                    "text"
+                ],
+
+                description:
+                    "Provides quantitative metrics for " +
+                    "evaluating neural network explanations " +
+                    "across several quality dimensions.",
+
+                usage:
+                    "Assess faithfulness, robustness, " +
+                    "localization and other properties " +
+                    "where the metric supports the data type.",
+
+                links: [
+
+                    {
+                        label: "Source code",
+
+                        url:
+                            "https://github.com/understandable-machine-intelligence-lab/Quantus"
+                    },
+
+                    {
+                        label: "Documentation",
+
+                        url:
+                            "https://quantus.readthedocs.io/"
+                    }
+
+                ]
+            },
+
+            {
+                name: "Alibi Explain",
+
+                category: "software",
+
+                type: "Model explanation library",
+
+                modalities: [
+                    "tabular",
+                    "image",
+                    "text"
+                ],
+
+                description:
+                    "Provides several model-agnostic " +
+                    "and model-specific explanation methods, " +
+                    "including SHAP-related implementations.",
+
+                usage:
+                    "Explore alternative explanation methods " +
+                    "such as anchors, counterfactuals " +
+                    "and supported feature attributions.",
+
+                links: [
+
+                    {
+                        label: "Source code",
+
+                        url:
+                            "https://github.com/SeldonIO/alibi"
+                    },
+
+                    {
+                        label: "Documentation",
+
+                        url:
+                            "https://docs.seldon.ai/alibi-explain"
+                    }
+
+                ]
+            },
+
+            {
+                name: "ImageNet",
+
+                category: "datasets",
+
+                type: "Image classification dataset",
+
+                modalities: [
+                    "image"
+                ],
+
+                description:
+                    "Large-scale collection of categorized " +
+                    "images widely used in computer vision " +
+                    "research.",
+
+                usage:
+                    "Investigate image classifier explanations " +
+                    "using image LIME, SHAP and Grad-CAM.",
+
+                links: [
+
+                    {
+                        label: "Official dataset",
+
+                        url:
+                            "https://www.image-net.org/"
+                    }
+
+                ]
+            },
+
+            {
+                name: "MS COCO",
+
+                category: "datasets",
+
+                type: "Annotated vision dataset",
+
+                modalities: [
+                    "image"
+                ],
+
+                description:
+                    "Provides images with object annotations " +
+                    "for tasks such as detection and " +
+                    "instance segmentation.",
+
+                usage:
+                    "Use bounding boxes or segmentation " +
+                    "annotations for localization evaluation " +
+                    "under an appropriate prediction task.",
+
+                links: [
+
+                    {
+                        label: "Official dataset",
+
+                        url:
+                            "https://cocodataset.org/"
+                    }
+
+                ]
+            },
+
+            {
+                name: "UCI Adult Income",
+
+                category: "datasets",
+
+                type: "Tabular classification dataset",
+
+                modalities: [
+                    "tabular"
+                ],
+
+                description:
+                    "Census-derived records containing " +
+                    "numerical and categorical attributes, " +
+                    "with a binary income classification target.",
+
+                usage:
+                    "Study structured feature attributions " +
+                    "and explanation behavior for LIME " +
+                    "and SHAP.",
+
+                links: [
+
+                    {
+                        label: "UCI dataset page",
+
+                        url:
+                            "https://archive.ics.uci.edu/dataset/2/adult"
+                    }
+
+                ]
+            },
+
+            {
+                name: "OpenXAI",
+
+                category: "benchmarks",
+
+                type: "Explanation evaluation benchmark",
+
+                modalities: [
+                    "tabular"
+                ],
+
+                description:
+                    "A benchmark for reproducible evaluation " +
+                    "of post-hoc feature attribution methods, " +
+                    "including tabular explanation settings.",
+
+                usage:
+                    "Investigate explanation faithfulness, " +
+                    "stability and fairness using the " +
+                    "provided evaluation framework.",
+
+                links: [
+
+                    {
+                        label: "Benchmark website",
+
+                        url:
+                            "https://open-xai.github.io/"
+                    },
+
+                    {
+                        label: "Research paper",
+
+                        url:
+                            "https://arxiv.org/abs/2206.11104"
+                    }
+
+                ]
+            },
+
+            {
+                name: "ROAR",
+
+                category: "benchmarks",
+
+                type: "Remove and Retrain protocol",
+
+                modalities: [
+                    "image"
+                ],
+
+                description:
+                    "Evaluates feature importance rankings " +
+                    "by replacing selected input features " +
+                    "and retraining models on the modified data.",
+
+                usage:
+                    "Measure how removing features identified " +
+                    "as important affects retrained model " +
+                    "performance relative to comparison rankings.",
+
+                links: [
+
+                    {
+                        label: "Research paper",
+
+                        url:
+                            "https://arxiv.org/abs/1806.10758"
+                    }
+
+                ]
+            },
+
+            {
+                name: "ERASER",
+
+                category: "benchmarks",
+
+                type: "NLP rationale benchmark",
+
+                modalities: [
+                    "text"
+                ],
+
+                description:
+                    "Provides natural language processing " +
+                    "datasets containing annotations of " +
+                    "textual evidence supporting decisions.",
+
+                usage:
+                    "Investigate rationale agreement and " +
+                    "faithfulness in text explanation tasks.",
+
+                links: [
+
+                    {
+                        label: "Benchmark website",
+
+                        url:
+                            "https://www.eraserbenchmark.com/"
+                    },
+
+                    {
+                        label: "Research paper",
+
+                        url:
+                            "https://aclanthology.org/2020.acl-main.408/"
+                    }
+
+                ]
+            },
+
+            {
+                name: "M4",
+
+                category: "benchmarks",
+
+                type: "Unified faithfulness benchmark",
+
+                modalities: [
+                    "image",
+                    "text"
+                ],
+
+                description:
+                    "Introduced by Li et al. at NeurIPS " +
+                    "2023 to study feature attribution " +
+                    "faithfulness across metrics, modalities " +
+                    "and model architectures.",
+
+                usage:
+                    "Investigate whether comparative findings " +
+                    "remain consistent across different " +
+                    "faithfulness evaluation settings.",
+
+                links: [
+
+                    {
+                        label: "Published research paper",
+
+                        url:
+                            "https://proceedings.neurips.cc/paper_files/paper/2023/hash/05957c194f4c77ac9d91e1374d2def6b-Abstract-Datasets_and_Benchmarks.html"
+                    }
+
+                ]
+            }
+
+        ];
+
+
+        const byId = id =>
+            document.getElementById(id);
+
+
+        // Create a resource card.
+
+        function createCard(resource) {
+
+            const card =
+                document.createElement("article");
+
+            card.className =
+                "resource-card";
+
+            const type =
+                document.createElement("span");
+
+            type.className =
+                "resource-type";
+
+            type.textContent =
+                resource.type;
+
+            const heading =
+                document.createElement("h3");
+
+            heading.textContent =
+                resource.name;
+
+            const description =
+                document.createElement("p");
+
+            description.textContent =
+                resource.description;
+
+
+            // Modality labels.
+
+            const tags =
+                document.createElement("div");
+
+            tags.className =
+                "resource-tags";
+
+            resource.modalities.forEach(modality => {
+
+                const tag =
+                    document.createElement("span");
+
+                tag.className =
+                    "resource-tag";
+
+                tag.textContent =
+
+                    modality.charAt(0).toUpperCase()
+                    + modality.slice(1);
+
+                tags.appendChild(tag);
+
+            });
+
+
+            // Recommended usage.
+
+            const usage =
+                document.createElement("div");
+
+            usage.className =
+                "resource-usage";
+
+            const usageTitle =
+                document.createElement("strong");
+
+            usageTitle.textContent =
+                "Research use: ";
+
+            usage.append(
+
+                usageTitle,
+
+                document.createTextNode(
+                    resource.usage
+                )
+
+            );
+
+
+            // Official resource links.
+
+            const links =
+                document.createElement("div");
+
+            links.className =
+                "resource-links";
+
+            resource.links.forEach(link => {
+
+                const anchor =
+                    document.createElement("a");
+
+                anchor.href =
+                    link.url;
+
+                anchor.target =
+                    "_blank";
+
+                anchor.rel =
+                    "noopener noreferrer";
+
+                anchor.textContent =
+                    link.label + " ↗";
+
+                links.appendChild(anchor);
+
+            });
+
+
+            card.append(
+
+                type,
+
+                heading,
+
+                description,
+
+                tags,
+
+                usage,
+
+                links
+
+            );
+
+            return card;
+
+        }
+
+
+        // Search and category filtering.
+
+        function renderResources() {
+
+            const query =
+
+                byId("resource-search")
+                    .value.trim().toLowerCase();
+
+            const category =
+                byId("category").value;
+
+            const modality =
+                byId("modality").value;
+
+
+            const filtered = resources.filter(resource => {
+
+                const searchable = [
+
+                    resource.name,
+
+                    resource.type,
+
+                    resource.category,
+
+                    resource.description,
+
+                    resource.usage,
+
+                    ...resource.modalities
+
+                ].join(" ").toLowerCase();
+
+                const matchesSearch =
+
+                    searchable.includes(query);
+
+                const matchesCategory =
+
+                    category === "all" ||
+
+                    resource.category === category;
+
+                const matchesModality =
+
+                    modality === "all" ||
+
+                    resource.modalities.includes(modality);
+
+                return (
+
+                    matchesSearch &&
+
+                    matchesCategory &&
+
+                    matchesModality
+
+                );
+
+            });
+
+
+            // Clear and update each category.
+
+            const categories = [
+
+                "software",
+
+                "datasets",
+
+                "benchmarks"
+
+            ];
+
+            categories.forEach(categoryName => {
+
+                const grid =
+                    byId(categoryName + "-grid");
+
+                grid.replaceChildren();
+
+                const matchingResources =
+                    filtered.filter(
+
+                        resource =>
+
+                            resource.category ===
+                            categoryName
+
+                    );
+
+                byId(categoryName).hidden =
+
+                    matchingResources.length === 0;
+
+                matchingResources.forEach(resource => {
+
+                    grid.appendChild(
+
+                        createCard(resource)
+
+                    );
+
+                });
+
+            });
+
+
+            // Update result count.
+
+            byId("result-count").textContent =
+
+                "Showing " +
+
+                filtered.length +
+
+                " of " +
+
+                resources.length +
+
+                " resources";
+
+
+            // Display empty state if needed.
+
+            byId("empty-state").hidden =
+
+                filtered.length !== 0;
+
+        }
+
+
+        // Clear all search and filter selections.
+
+        function clearFilters() {
+
+            byId("resource-search").value =
+                "";
+
+            byId("category").value =
+                "all";
+
+            byId("modality").value =
+                "all";
+
+            renderResources();
+
+        }
+
+
+        // Event listeners.
+
+        byId("resource-search")
+            .addEventListener(
+
+                "input",
+
+                renderResources
+
+            );
+
+        byId("category")
+            .addEventListener(
+
+                "change",
+
+                renderResources
+
+            );
+
+        byId("modality")
+            .addEventListener(
+
+                "change",
+
+                renderResources
+
+            );
+
+        byId("clear-filters")
+            .addEventListener(
+
+                "click",
+
+                clearFilters
+
+            );
+
+
+        // Sidebar links restore the complete
+        // directory before navigating to a category.
+
+        document.querySelectorAll(".resource-nav")
+            .forEach(link => {
+
+                link.addEventListener(
+
+                    "click",
+
+                    () => {
+
+                        clearFilters();
+
+                    }
+
+                );
+
+            });
+
+
+        // Initialize the resource directory.
+
+        renderResources();
+
+    </script>
+
+</body>
+
+</html>

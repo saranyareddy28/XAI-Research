@@ -1,0 +1,2204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>SHAP | XAI Research</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .shap-result {
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+            margin-top: 20px;
+        }
+
+        .waterfall-chart {
+            margin: 22px 0;
+            font-size: 13px;
+        }
+
+        .waterfall-row {
+            display: grid;
+            grid-template-columns: 100px minmax(0, 1fr) 65px;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .waterfall-track {
+            position: relative;
+            height: 24px;
+            background: #f3eee8;
+            border-radius: 3px;
+        }
+
+        .waterfall-bar {
+            position: absolute;
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.2s, left 0.2s;
+        }
+
+        .waterfall-positive {
+            background: #65836c;
+        }
+
+        .waterfall-negative {
+            background: #b26c59;
+        }
+
+        .waterfall-total {
+            background: #947353;
+        }
+
+        .waterfall-value {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .shap-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .legend-square {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            margin-right: 5px;
+        }
+
+        .equation-check {
+            padding: 15px;
+            border: 1px solid #cbb8a5;
+            border-radius: 6px;
+            background: #faf7f3;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .equation-check strong {
+            color: #76543b;
+        }
+
+        @media (max-width: 500px) {
+
+            .waterfall-row {
+                grid-template-columns: 75px minmax(0, 1fr) 48px;
+                gap: 7px;
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+
+    <input class="nav-switch"
+           type="checkbox"
+           id="nav-switch"
+           aria-label="Toggle navigation">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar"
+           aria-label="Website sidebar">
+
+        <a class="brand" href="index.html">
+            XAI Research<span>.</span>
+        </a>
+
+        <div class="course">
+            CSE 6324 · Trustworthy AI
+        </div>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html">Overview</a>
+
+            <details open>
+
+                <summary>Explanation Methods</summary>
+
+                <a href="lime.html">LIME</a>
+
+                <a href="shap.html"
+                   aria-current="page">
+                    SHAP
+                </a>
+
+                <a href="gradcam.html">Grad-CAM</a>
+
+            </details>
+
+            <p class="nav-label">Research</p>
+
+            <a href="papers.html">
+                Research Papers
+            </a>
+
+            <a href="evaluation.html">
+                Evaluation Metrics
+            </a>
+
+            <a href="comparison.html">
+                Comparative Analysis
+            </a>
+
+            <a href="research-gaps.html">
+                Research Gaps
+            </a>
+
+            <p class="nav-label">
+                Technical Resources
+            </p>
+
+            <details>
+
+                <summary>Resources</summary>
+
+                <a href="resources.html#software">
+                    Software and Libraries
+                </a>
+
+                <a href="resources.html#datasets">
+                    Datasets
+                </a>
+
+                <a href="resources.html#benchmarks">
+                    Benchmarks
+                </a>
+
+            </details>
+
+            <a href="about.html">
+                About the Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+            Literature survey
+            <br>
+            Fall 2026 · CSE 6324
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <div class="site-main">
+
+        <header class="topbar">
+
+            <label class="menu-toggle"
+                   for="nav-switch">
+                ☰ Menu
+            </label>
+
+            <span>
+                Trustworthy AI / Literature survey
+            </span>
+
+        </header>
+
+        <main id="main" class="container">
+
+            <header class="article-header">
+
+                <p class="breadcrumb">
+
+                    <a href="index.html">
+                        Overview
+                    </a>
+
+                    / Methods / SHAP
+
+                </p>
+
+                <h1>SHAP</h1>
+
+                <p class="lead">
+                    SHapley Additive exPlanations
+                </p>
+
+                <p class="muted">
+                    Lundberg and Lee · NeurIPS 2017
+                </p>
+
+            </header>
+
+            <div class="article-layout">
+
+                <article class="article-body">
+
+                    <!-- Overview -->
+
+                    <section id="overview">
+
+                        <h2>Understanding SHAP</h2>
+
+                        <p>
+                            A machine learning model may
+                            use several features to make a
+                            prediction. SHAP helps determine
+                            how much each feature contributes
+                            to the difference between a
+                            reference prediction and the
+                            prediction being explained.
+                        </p>
+
+                        <p>
+                            The framework was introduced by
+                            Scott Lundberg and Su-In Lee
+                            in 2017. It connects additive
+                            feature attribution with Shapley
+                            values from cooperative game
+                            theory.
+                            <a href="#ref1">[1]</a>
+                        </p>
+
+                        <p>
+                            Consider a model that predicts
+                            the probability of a student
+                            passing an examination. Study
+                            hours, attendance and previous
+                            marks may all influence the
+                            prediction. SHAP distributes the
+                            prediction difference among
+                            these features under a defined
+                            attribution game.
+                        </p>
+
+                        <figure class="figure">
+
+                            <svg viewBox="0 0 500 220"
+                                 role="img"
+                                 aria-labelledby="shap-diagram">
+
+                                <title id="shap-diagram">
+                                    Feature contributions connecting
+                                    a baseline prediction of 40
+                                    to a final prediction of 70
+                                </title>
+
+                                <rect width="500"
+                                      height="220"
+                                      fill="#ffffff"
+                                      rx="5"/>
+
+                                <!-- Feature boxes -->
+
+                                <g fill="#faf7f3"
+                                   stroke="#cbb8a5">
+
+                                    <rect x="15" y="25"
+                                          width="125" height="40"
+                                          rx="6"/>
+
+                                    <rect x="15" y="90"
+                                          width="125" height="40"
+                                          rx="6"/>
+
+                                    <rect x="15" y="155"
+                                          width="125" height="40"
+                                          rx="6"/>
+
+                                </g>
+
+                                <!-- Connecting lines -->
+
+                                <g stroke="#b49b83"
+                                   stroke-width="1.5"
+                                   fill="none">
+
+                                    <path d="M140 45L210 110"/>
+
+                                    <path d="M140 110H210"/>
+
+                                    <path d="M140 175L210 110"/>
+
+                                    <path d="M325 110H355"/>
+
+                                </g>
+
+                                <rect x="210" y="75"
+                                      width="115" height="70"
+                                      rx="8"
+                                      fill="#e8ddd0"
+                                      stroke="#b49b83"/>
+
+                                <rect x="355" y="75"
+                                      width="130" height="70"
+                                      rx="8"
+                                      fill="#76543b"/>
+
+                                <!-- Diagram text -->
+
+                                <g font-family="system-ui"
+                                   font-size="12"
+                                   text-anchor="middle"
+                                   fill="#51443a">
+
+                                    <text x="77" y="49">
+                                        Study hours
+                                    </text>
+
+                                    <text x="77" y="114">
+                                        Attendance
+                                    </text>
+
+                                    <text x="77" y="179">
+                                        Previous marks
+                                    </text>
+
+                                    <text x="267" y="102">
+                                        SHAP
+                                    </text>
+
+                                    <text x="267" y="120">
+                                        Attribution
+                                    </text>
+
+                                    <text x="267" y="136"
+                                          font-size="10">
+                                        Baseline: 40
+                                    </text>
+
+                                </g>
+
+                                <g font-family="system-ui"
+                                   font-size="12"
+                                   text-anchor="middle"
+                                   fill="#ffffff">
+
+                                    <text x="420" y="103">
+                                        Final prediction
+                                    </text>
+
+                                    <text x="420" y="127"
+                                          font-size="19">
+                                        70
+                                    </text>
+
+                                </g>
+
+                                <g font-family="system-ui"
+                                   font-size="11"
+                                   text-anchor="middle"
+                                   fill="#65836c">
+
+                                    <text x="172" y="54">
+                                        +15
+                                    </text>
+
+                                    <text x="172" y="102">
+                                        +10
+                                    </text>
+
+                                    <text x="172" y="177">
+                                        +5
+                                    </text>
+
+                                </g>
+
+                            </svg>
+
+                            <figcaption>
+                                Figure 1. Conceptual illustration
+                                of additive feature attribution.
+                                The example values are hypothetical:
+                                40 + 15 + 10 + 5 = 70.
+                            </figcaption>
+
+                        </figure>
+
+                    </section>
+
+                    <!-- Game Theory -->
+
+                    <section id="game-theory">
+
+                        <h2>Connection to game theory</h2>
+
+                        <p>
+                            Shapley values were developed
+                            to distribute the total reward
+                            of a cooperative game among its
+                            players according to their
+                            marginal contributions.
+                        </p>
+
+                        <p>
+                            In machine learning, the players
+                            correspond to input features.
+                            A coalition is a subset of
+                            those features, and its value
+                            is defined using a model-based
+                            prediction function.
+                        </p>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Game theory</th>
+                                        <th>SHAP interpretation</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>Player</td>
+                                        <td>Input feature</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Coalition</td>
+                                        <td>Subset of features</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Coalition value</td>
+                                        <td>
+                                            Model-based value
+                                            for that subset
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Marginal contribution</td>
+                                        <td>
+                                            Change in coalition
+                                            value after adding
+                                            a feature
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Shapley value</td>
+                                        <td>
+                                            Weighted average of
+                                            marginal contributions
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+                            The contribution of one feature
+                            can depend on which other features
+                            are already present. Shapley values
+                            account for this by considering
+                            different feature coalitions.
+                        </p>
+
+                    </section>
+
+                    <!-- Mathematics -->
+
+                    <section id="math">
+
+                        <h2>Mathematical formulation</h2>
+
+                        <p>
+                            The Shapley value of feature i
+                            is defined as follows:
+                        </p>
+
+                        <div class="formula">
+
+                            φ<sub>i</sub> =
+
+                            Σ<sub>S ⊆ N \ {i}</sub>
+
+                            [ |S|! (M − |S| − 1)! / M! ]
+
+                            [ v(S ∪ {i}) − v(S) ]
+
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Symbol</th>
+                                        <th>Meaning</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>φ<sub>i</sub></td>
+
+                                        <td>
+                                            Attribution assigned
+                                            to feature i
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>N</td>
+
+                                        <td>
+                                            Set of all features
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>M</td>
+
+                                        <td>
+                                            Total number of features
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>S</td>
+
+                                        <td>
+                                            Coalition that excludes
+                                            feature i
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>v(S)</td>
+
+                                        <td>
+                                            Value of coalition S
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>
+                                            v(S ∪ {i}) − v(S)
+                                        </td>
+
+                                        <td>
+                                            Marginal contribution
+                                            of feature i
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+                            SHAP represents a prediction
+                            through an additive explanation:
+                        </p>
+
+                        <div class="formula">
+
+                            f(x) = φ<sub>0</sub>
+                            + Σ<sub>i=1</sub><sup>M</sup>
+                            φ<sub>i</sub>
+
+                        </div>
+
+                        <p>
+                            Here, φ<sub>0</sub> is the
+                            baseline value and the remaining
+                            terms are feature attributions.
+                            The equality applies to an exact
+                            additive explanation in the
+                            output space being explained.
+                        </p>
+
+                        <h3>Important properties</h3>
+
+                        <ul>
+
+                            <li>
+
+                                <strong>Local accuracy:</strong>
+
+                                The baseline and feature
+                                attributions sum to the
+                                explained output.
+
+                            </li>
+
+                            <li>
+
+                                <strong>Missingness:</strong>
+
+                                Features marked absent in
+                                the simplified input
+                                representation receive
+                                zero attribution under
+                                the original formulation.
+
+                            </li>
+
+                            <li>
+
+                                <strong>Consistency:</strong>
+
+                                If a feature's marginal
+                                contributions increase
+                                across coalitions, its
+                                attribution should not decrease.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+                            These properties are part of
+                            the theoretical foundation
+                            discussed by Lundberg and Lee.
+                            <a href="#ref1">[1]</a>
+                        </p>
+
+                    </section>
+
+                    <!-- Interactive Example -->
+
+                    <section id="demo">
+
+                        <h2>Interactive Shapley value example</h2>
+
+                        <p>
+                            The following demonstration
+                            calculates exact Shapley values
+                            for a small synthetic model with
+                            three input features.
+                        </p>
+
+                        <p>
+                            Change the selected student
+                            profile to observe how individual
+                            attributions and the final
+                            prediction change.
+                        </p>
+
+                        <div class="content-box">
+
+                            <div class="demo-grid">
+
+                                <!-- Input Controls -->
+
+                                <div>
+
+                                    <h3>Student profile</h3>
+
+                                    <div class="slider-row">
+
+                                        <label for="hours">
+
+                                            Study hours
+
+                                            <output id="hours-out">
+                                                6
+                                            </output>
+
+                                        </label>
+
+                                        <input id="hours"
+                                               type="range"
+                                               min="0"
+                                               max="10"
+                                               step="1"
+                                               value="6">
+
+                                    </div>
+
+                                    <div class="slider-row">
+
+                                        <label for="attendance">
+
+                                            Attendance
+
+                                            <output id="attendance-out">
+                                                80%
+                                            </output>
+
+                                        </label>
+
+                                        <input id="attendance"
+                                               type="range"
+                                               min="0"
+                                               max="100"
+                                               step="5"
+                                               value="80">
+
+                                    </div>
+
+                                    <div class="slider-row">
+
+                                        <label for="marks">
+
+                                            Previous marks
+
+                                            <output id="marks-out">
+                                                70
+                                            </output>
+
+                                        </label>
+
+                                        <input id="marks"
+                                               type="range"
+                                               min="0"
+                                               max="100"
+                                               step="5"
+                                               value="70">
+
+                                    </div>
+
+                                    <button class="btn btn-secondary"
+                                            id="reset"
+                                            type="button">
+
+                                        Reset example
+
+                                    </button>
+
+                                </div>
+
+                                <!-- Prediction -->
+
+                                <div aria-live="polite">
+
+                                    <h3>Model prediction</h3>
+
+                                    <div class="metric"
+                                         id="prediction">
+
+                                        —
+
+                                    </div>
+
+                                    <p class="muted">
+
+                                        Baseline prediction:
+
+                                        <strong id="baseline">
+                                            —
+                                        </strong>
+
+                                    </p>
+
+                                    <p class="muted">
+
+                                        Total feature contribution:
+
+                                        <strong id="total">
+                                            —
+                                        </strong>
+
+                                    </p>
+
+                                    <p class="muted">
+
+                                        Coalitions evaluated: 8
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Waterfall Chart -->
+
+                            <div class="shap-result">
+
+                                <h3>Feature attribution waterfall</h3>
+
+                                <p class="muted">
+                                    Each contribution moves
+                                    the running prediction
+                                    from the baseline toward
+                                    the final model output.
+                                </p>
+
+                                <div class="waterfall-chart"
+                                     id="waterfall"
+                                     aria-label="SHAP waterfall chart">
+
+                                </div>
+
+                                <div class="shap-legend">
+
+                                    <span>
+
+                                        <span class="legend-square"
+                                              style="background:#65836c">
+                                        </span>
+
+                                        Positive contribution
+
+                                    </span>
+
+                                    <span>
+
+                                        <span class="legend-square"
+                                              style="background:#b26c59">
+                                        </span>
+
+                                        Negative contribution
+
+                                    </span>
+
+                                    <span>
+
+                                        <span class="legend-square"
+                                              style="background:#947353">
+                                        </span>
+
+                                        Baseline / prediction
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="shap-result">
+
+                                <h3>Additivity check</h3>
+
+                                <div class="equation-check"
+                                     aria-live="polite">
+
+                                    <strong id="equation">
+                                        —
+                                    </strong>
+
+                                    <p id="check"
+                                       style="margin:8px 0 0;
+                                              font-size:12px;">
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Coalition values -->
+
+                            <div class="shap-result">
+
+                                <details>
+
+                                    <summary style="cursor:pointer;
+                                                    font-weight:600;">
+
+                                        View all coalition values
+
+                                    </summary>
+
+                                    <div class="table-wrapper">
+
+                                        <table>
+
+                                            <thead>
+
+                                                <tr>
+                                                    <th>Feature coalition</th>
+                                                    <th>v(S)</th>
+                                                </tr>
+
+                                            </thead>
+
+                                            <tbody id="coalitions">
+
+                                            </tbody>
+
+                                        </table>
+
+                                    </div>
+
+                                </details>
+
+                            </div>
+
+                        </div>
+
+                        <div class="note">
+
+                            This demonstration uses a
+                            synthetic logistic prediction
+                            function with a feature
+                            interaction term.
+
+                            Missing features are replaced
+                            with fixed reference values:
+                            5 study hours, 60% attendance
+                            and 60 previous marks.
+
+                            The displayed values are exact
+                            Shapley values for this particular
+                            reference-based coalition game.
+
+                            They are not empirical results,
+                            and this is not an execution
+                            of the official SHAP library.
+
+                        </div>
+
+                        <p>
+                            In practical SHAP applications,
+                            the baseline and treatment of
+                            missing features depend on the
+                            selected explainer and background
+                            data. Changing these assumptions
+                            can change the resulting
+                            explanations.
+                        </p>
+
+                    </section>
+
+                    <!-- Variants -->
+
+                    <section id="variants">
+
+                        <h2>Different SHAP implementations</h2>
+
+                        <p>
+                            Computing exact Shapley values
+                            by enumerating every possible
+                            feature subset becomes expensive
+                            as the number of features increases.
+                            Different SHAP implementations
+                            address this challenge.
+                        </p>
+
+                        <div class="card-grid">
+
+                            <article class="glass-card">
+
+                                <h3>KernelSHAP</h3>
+
+                                <p>
+                                    A model-agnostic approach
+                                    that uses specially weighted
+                                    linear regression over
+                                    feature coalitions to
+                                    estimate Shapley attributions.
+                                </p>
+
+                                <p>
+                                    Useful when the prediction
+                                    function is accessible but
+                                    model internals are unavailable.
+                                </p>
+
+                            </article>
+
+                            <article class="glass-card">
+
+                                <h3>TreeSHAP</h3>
+
+                                <p>
+                                    Exploits the structure
+                                    of decision trees and
+                                    tree ensembles to calculate
+                                    Shapley attributions
+                                    efficiently under specified
+                                    feature dependence assumptions.
+                                </p>
+
+                                <p>
+                                    Applicable to supported
+                                    random forest and gradient
+                                    boosting models.
+                                </p>
+
+                            </article>
+
+                            <article class="glass-card">
+
+                                <h3>DeepSHAP</h3>
+
+                                <p>
+                                    Uses neural network
+                                    attribution rules related
+                                    to DeepLIFT and background
+                                    examples to approximate
+                                    SHAP values.
+                                </p>
+
+                                <p>
+                                    Suitable for supported
+                                    deep learning architectures.
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                        <p>
+                            KernelSHAP and DeepSHAP are
+                            discussed in the original SHAP
+                            framework, while subsequent
+                            research develops efficient
+                            tree-specific explanations.
+                            <a href="#ref1">[1]</a>
+                            <a href="#ref2">[2]</a>
+                        </p>
+
+                    </section>
+
+                    <!-- Visualizations -->
+
+                    <section id="visualizations">
+
+                        <h2>Reading SHAP visualizations</h2>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Visualization</th>
+                                        <th>What it explains</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Waterfall plot</td>
+
+                                        <td>
+                                            How individual feature
+                                            contributions move the
+                                            baseline toward one
+                                            prediction.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Force plot</td>
+
+                                        <td>
+                                            Features pushing the
+                                            explained output higher
+                                            or lower relative to
+                                            its baseline.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Beeswarm plot</td>
+
+                                        <td>
+                                            Distribution of feature
+                                            attributions across
+                                            multiple instances.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Global bar plot</td>
+
+                                        <td>
+                                            Aggregated feature
+                                            importance, commonly
+                                            mean absolute SHAP
+                                            values over a dataset.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Dependence plot</td>
+
+                                        <td>
+                                            Relationship between
+                                            feature values and
+                                            their SHAP attributions.
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+                            A global importance ranking
+                            summarizes many local explanations.
+                            It does not necessarily describe
+                            how every individual prediction
+                            was produced.
+                        </p>
+
+                    </section>
+
+                    <!-- Strengths and limitations -->
+
+                    <section id="limitations">
+
+                        <h2>Strengths and limitations</h2>
+
+                        <div class="card-grid">
+
+                            <article class="glass-card">
+
+                                <h3>Strengths</h3>
+
+                                <p>
+                                    Provides a mathematically
+                                    defined feature attribution
+                                    framework.
+                                </p>
+
+                                <p>
+                                    Supports individual
+                                    explanations and aggregated
+                                    analyses.
+                                </p>
+
+                                <p>
+                                    Offers specialized
+                                    implementations for
+                                    different model families.
+                                </p>
+
+                                <p>
+                                    Connects the selected
+                                    baseline to the explained
+                                    model output.
+                                </p>
+
+                            </article>
+
+                            <article class="glass-card">
+
+                                <h3>Limitations</h3>
+
+                                <p>
+                                    Exact enumeration requires
+                                    evaluating exponentially
+                                    many feature coalitions.
+                                </p>
+
+                                <p>
+                                    Attributions depend on
+                                    background data and the
+                                    definition of missing features.
+                                </p>
+
+                                <p>
+                                    Correlated features can
+                                    complicate interpretation.
+                                </p>
+
+                                <p>
+                                    Feature contributions
+                                    should not automatically be
+                                    interpreted as causal effects.
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Research Findings -->
+
+                    <section id="research">
+
+                        <h2>Research findings</h2>
+
+                        <h3>Unified feature attribution</h3>
+
+                        <p>
+                            Lundberg and Lee (2017)
+                            establish a connection between
+                            several existing explanation
+                            methods and additive feature
+                            attribution. Their framework
+                            provides theoretical justification
+                            for Shapley-based explanations
+                            under the stated assumptions.
+                            <a href="#ref1">[1]</a>
+                        </p>
+
+                        <h3>Local to global explanations</h3>
+
+                        <p>
+                            Lundberg et al. (2020) examine
+                            how explanations of individual
+                            tree-model predictions can be
+                            aggregated to investigate
+                            broader patterns in model
+                            behavior. The work demonstrates
+                            applications using medical
+                            machine learning problems.
+                            <a href="#ref2">[2]</a>
+                        </p>
+
+                        <h3>Reliability under adversarial conditions</h3>
+
+                        <p>
+                            Slack et al. (2020) demonstrate
+                            that specially constructed
+                            classifiers can manipulate
+                            perturbation-based explanations,
+                            including LIME and SHAP, to
+                            conceal problematic model behavior
+                            in their evaluated settings.
+                            <a href="#ref3">[3]</a>
+                        </p>
+
+                        <p>
+                            This motivates examining the
+                            model's behavior on realistic
+                            inputs rather than treating an
+                            apparently reasonable explanation
+                            as proof of model fairness.
+                        </p>
+
+                        <div class="note">
+
+                            The literature suggests that
+                            theoretical attribution properties
+                            and empirical explanation reliability
+                            are distinct considerations.
+
+                            SHAP should be evaluated in relation
+                            to the model, background distribution,
+                            explanation algorithm and intended
+                            use case.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Evaluation -->
+
+                    <section id="evaluation">
+
+                        <h2>Evaluating SHAP explanations</h2>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Criterion</th>
+                                        <th>Evaluation approach</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Local accuracy</td>
+
+                                        <td>
+                                            Check whether the
+                                            baseline plus attributions
+                                            reconstructs the
+                                            explained output.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Faithfulness</td>
+
+                                        <td>
+                                            Examine how important
+                                            features relate to
+                                            actual prediction changes.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Stability</td>
+
+                                        <td>
+                                            Measure attribution
+                                            variation across
+                                            repeated runs or
+                                            relevant background
+                                            samples.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Robustness</td>
+
+                                        <td>
+                                            Investigate explanation
+                                            sensitivity to small
+                                            meaningful input changes.
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Efficiency</td>
+
+                                        <td>
+                                            Measure runtime,
+                                            memory and model
+                                            query requirements.
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+                            Satisfying the additivity
+                            equation does not by itself
+                            establish faithfulness, fairness
+                            or robustness.
+                        </p>
+
+                        <a href="evaluation.html">
+                            See the evaluation framework →
+                        </a>
+
+                    </section>
+
+                    <!-- References -->
+
+                    <section id="references">
+
+                        <h2>References</h2>
+
+                        <ol class="references">
+
+                            <li id="ref1">
+
+                                Lundberg, S. M.,
+                                &amp; Lee, S.-I. (2017).
+
+                                <em>
+                                    A Unified Approach to
+                                    Interpreting Model Predictions.
+                                </em>
+
+                                Advances in Neural Information
+                                Processing Systems, 30.
+
+                                <a href="https://arxiv.org/abs/1705.07874"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref2">
+
+                                Lundberg, S. M., et al. (2020).
+
+                                <em>
+                                    From local explanations
+                                    to global understanding
+                                    with explainable AI for trees.
+                                </em>
+
+                                Nature Machine Intelligence,
+                                2, 56–67.
+
+                                <a href="https://doi.org/10.1038/s42256-019-0138-9"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Published paper
+
+                                </a>.
+
+                            </li>
+
+                            <li id="ref3">
+
+                                Slack, D., Hilgard, S.,
+                                Jia, E., Singh, S.,
+                                &amp; Lakkaraju, H. (2020).
+
+                                <em>
+                                    Fooling LIME and SHAP:
+                                    Adversarial Attacks on
+                                    Post hoc Explanation Methods.
+                                </em>
+
+                                AAAI/ACM Conference on AI,
+                                Ethics, and Society.
+
+                                <a href="https://arxiv.org/abs/1911.02508"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    Research paper
+
+                                </a>.
+
+                            </li>
+
+                        </ol>
+
+                        <p>
+
+                            Software:
+
+                            <a href="https://github.com/shap/shap"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Official SHAP repository
+
+                            </a>
+
+                            ·
+
+                            <a href="https://shap.readthedocs.io/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Documentation and plot examples
+
+                            </a>
+
+                        </p>
+
+                    </section>
+
+                    <!-- Navigation -->
+
+                    <div class="page-navigation">
+
+                        <a class="btn btn-secondary"
+                           href="lime.html">
+
+                            ← Previous: LIME
+
+                        </a>
+
+                        <a class="btn"
+                           href="gradcam.html">
+
+                            Next: Grad-CAM →
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Page Navigation -->
+
+                <nav class="toc"
+                     aria-label="On this page">
+
+                    <strong>On this page</strong>
+
+                    <a href="#overview">
+                        Overview
+                    </a>
+
+                    <a href="#game-theory">
+                        Game theory
+                    </a>
+
+                    <a href="#math">
+                        Mathematics
+                    </a>
+
+                    <a href="#demo">
+                        Interactive example
+                    </a>
+
+                    <a href="#variants">
+                        SHAP variants
+                    </a>
+
+                    <a href="#visualizations">
+                        Visualizations
+                    </a>
+
+                    <a href="#limitations">
+                        Strengths and limitations
+                    </a>
+
+                    <a href="#research">
+                        Research findings
+                    </a>
+
+                    <a href="#evaluation">
+                        Evaluation
+                    </a>
+
+                    <a href="#references">
+                        References
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <footer>
+
+                CSE 6324 · Trustworthy AI · Fall 2026
+
+                <br>
+
+                <a href="about.html">
+                    Team contributions and AI disclosure
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Interactive SHAP Demonstration -->
+
+    <script>
+
+        const byId = id =>
+            document.getElementById(id);
+
+        const featureNames = [
+            "Study hours",
+            "Attendance",
+            "Previous marks"
+        ];
+
+        // Fixed reference values.
+        // Features are normalized to [0, 1].
+
+        const reference = [
+            0.5,
+            0.6,
+            0.6
+        ];
+
+
+        // Synthetic nonlinear prediction function.
+
+        function model(x) {
+
+            const h = x[0];
+            const a = x[1];
+            const m = x[2];
+
+            const score =
+                -5 +
+                3 * h +
+                2 * a +
+                2 * m +
+                2 * h * a;
+
+            return 100 /
+                (1 + Math.exp(-score));
+
+        }
+
+
+        // Calculate the factorial of a number.
+
+        function factorial(n) {
+
+            let result = 1;
+
+            for (let i = 2; i <= n; i++) {
+
+                result *= i;
+
+            }
+
+            return result;
+
+        }
+
+
+        // Count features in a coalition.
+
+        function countBits(mask) {
+
+            let count = 0;
+
+            while (mask) {
+
+                count += mask & 1;
+
+                mask >>= 1;
+
+            }
+
+            return count;
+
+        }
+
+
+        // Evaluate a coalition.
+        // Present features use selected input values.
+        // Absent features use fixed reference values.
+
+        function coalitionValue(mask, x) {
+
+            const input = reference.map(
+
+                (value, i) =>
+
+                    (mask & (1 << i))
+                        ? x[i]
+                        : value
+
+            );
+
+            return model(input);
+
+        }
+
+
+        // Calculate exact Shapley values.
+
+        function calculateShap(x) {
+
+            const n = x.length;
+
+            const coalitionCount = 1 << n;
+
+            const values = [];
+
+            const phi = Array(n).fill(0);
+
+
+            // Evaluate all feature coalitions.
+
+            for (
+                let mask = 0;
+                mask < coalitionCount;
+                mask++
+            ) {
+
+                values[mask] =
+                    coalitionValue(mask, x);
+
+            }
+
+
+            // Calculate weighted marginal contributions.
+
+            for (let i = 0; i < n; i++) {
+
+                for (
+                    let mask = 0;
+                    mask < coalitionCount;
+                    mask++
+                ) {
+
+                    if (mask & (1 << i)) {
+
+                        continue;
+
+                    }
+
+                    const size =
+                        countBits(mask);
+
+                    const weight =
+
+                        factorial(size) *
+
+                        factorial(n - size - 1) /
+
+                        factorial(n);
+
+                    const marginal =
+
+                        values[mask | (1 << i)] -
+
+                        values[mask];
+
+                    phi[i] += weight * marginal;
+
+                }
+
+            }
+
+            return {
+
+                baseline: values[0],
+
+                prediction:
+                    values[coalitionCount - 1],
+
+                phi: phi,
+
+                coalitions: values
+
+            };
+
+        }
+
+
+        // Format signed attribution values.
+
+        function signed(value) {
+
+            return (value >= 0 ? "+" : "") +
+                value.toFixed(2);
+
+        }
+
+
+        // Draw a single waterfall chart row.
+
+        function chartRow(
+            name,
+            start,
+            end,
+            text,
+            color,
+            min,
+            max
+        ) {
+
+            const row =
+                document.createElement("div");
+
+            row.className =
+                "waterfall-row";
+
+            const label =
+                document.createElement("span");
+
+            label.textContent = name;
+
+            const track =
+                document.createElement("div");
+
+            track.className =
+                "waterfall-track";
+
+            const bar =
+                document.createElement("div");
+
+            bar.className =
+                "waterfall-bar " + color;
+
+            const range = max - min;
+
+            bar.style.left =
+
+                ((Math.min(start, end) - min)
+                / range * 100) + "%";
+
+            bar.style.width =
+
+                (Math.abs(end - start)
+                / range * 100) + "%";
+
+            track.appendChild(bar);
+
+            const value =
+                document.createElement("span");
+
+            value.className =
+                "waterfall-value";
+
+            value.textContent = text;
+
+            row.append(label, track, value);
+
+            return row;
+
+        }
+
+
+        // Draw the complete waterfall chart.
+
+        function drawWaterfall(result) {
+
+            const chart =
+                byId("waterfall");
+
+            chart.replaceChildren();
+
+            let current = result.baseline;
+
+            const rows = [];
+
+            const endpoints = [
+                0,
+                current,
+                result.prediction
+            ];
+
+            rows.push({
+
+                name: "Baseline",
+
+                start: 0,
+
+                end: current,
+
+                text: current.toFixed(1) + "%",
+
+                color: "waterfall-total"
+
+            });
+
+
+            // Draw contributions sequentially.
+
+            result.phi.forEach((value, i) => {
+
+                const next = current + value;
+
+                endpoints.push(next);
+
+                rows.push({
+
+                    name: featureNames[i],
+
+                    start: current,
+
+                    end: next,
+
+                    text: signed(value),
+
+                    color: value >= 0
+                        ? "waterfall-positive"
+                        : "waterfall-negative"
+
+                });
+
+                current = next;
+
+            });
+
+
+            // Final model output.
+
+            rows.push({
+
+                name: "Prediction",
+
+                start: 0,
+
+                end: result.prediction,
+
+                text:
+                    result.prediction.toFixed(1)
+                    + "%",
+
+                color: "waterfall-total"
+
+            });
+
+
+            // Allow the scale to include every
+            // intermediate cumulative value.
+
+            const min = Math.min(...endpoints, 0);
+
+            const max = Math.max(...endpoints, 100);
+
+            rows.forEach(row => {
+
+                chart.appendChild(
+
+                    chartRow(
+
+                        row.name,
+                        row.start,
+                        row.end,
+                        row.text,
+                        row.color,
+                        min,
+                        max
+
+                    )
+
+                );
+
+            });
+
+        }
+
+
+        // Display all coalition values.
+
+        function drawCoalitions(values) {
+
+            const body =
+                byId("coalitions");
+
+            body.replaceChildren();
+
+            values.forEach((value, mask) => {
+
+                const included =
+                    featureNames.filter(
+
+                        (name, i) =>
+
+                            mask & (1 << i)
+
+                    );
+
+                const row =
+                    document.createElement("tr");
+
+                const name =
+                    document.createElement("td");
+
+                name.textContent =
+
+                    included.length
+                        ? included.join(" + ")
+                        : "Empty coalition (baseline)";
+
+                const prediction =
+                    document.createElement("td");
+
+                prediction.textContent =
+
+                    value.toFixed(3) + "%";
+
+                row.append(name, prediction);
+
+                body.appendChild(row);
+
+            });
+
+        }
+
+
+        // Update the entire demonstration.
+
+        function update() {
+
+            const hours =
+                Number(byId("hours").value);
+
+            const attendance =
+                Number(byId("attendance").value);
+
+            const marks =
+                Number(byId("marks").value);
+
+            byId("hours-out").textContent =
+                hours + " h";
+
+            byId("attendance-out").textContent =
+                attendance + "%";
+
+            byId("marks-out").textContent =
+                marks;
+
+            const x = [
+
+                hours / 10,
+
+                attendance / 100,
+
+                marks / 100
+
+            ];
+
+            const result =
+                calculateShap(x);
+
+            const total =
+                result.phi.reduce(
+
+                    (sum, value) => sum + value,
+
+                    0
+
+                );
+
+            byId("prediction").textContent =
+
+                result.prediction.toFixed(2)
+                + "%";
+
+            byId("baseline").textContent =
+
+                result.baseline.toFixed(2)
+                + "%";
+
+            byId("total").textContent =
+
+                signed(total) + " pp";
+
+
+            // Check local accuracy.
+
+            const reconstructed =
+
+                result.baseline + total;
+
+            const error = Math.abs(
+
+                reconstructed -
+                result.prediction
+
+            );
+
+            const parts = result.phi.map(
+
+                value =>
+
+                    value >= 0
+
+                        ? " + " + value.toFixed(2)
+
+                        : " − " + Math.abs(value)
+                                        .toFixed(2)
+
+            ).join("");
+
+            byId("equation").textContent =
+
+                result.baseline.toFixed(2) +
+
+                parts +
+
+                " ≈ " +
+
+                result.prediction.toFixed(2);
+
+            byId("check").textContent =
+
+                error < 1e-8
+
+                    ? "Additivity verified using " +
+                      "unrounded values. Displayed " +
+                      "values may differ slightly " +
+                      "because of rounding."
+
+                    : "Additivity check failed.";
+
+            drawWaterfall(result);
+
+            drawCoalitions(result.coalitions);
+
+        }
+
+
+        // Connect the sliders.
+
+        ["hours", "attendance", "marks"]
+            .forEach(id => {
+
+                byId(id).addEventListener(
+
+                    "input",
+
+                    update
+
+                );
+
+            });
+
+
+        // Reset the selected input.
+
+        byId("reset").addEventListener(
+
+            "click",
+
+            () => {
+
+                byId("hours").value = 6;
+
+                byId("attendance").value = 80;
+
+                byId("marks").value = 70;
+
+                update();
+
+            }
+
+        );
+
+
+        // Initialize the interactive example.
+
+        update();
+
+    </script>
+
+</body>
+
+</html>
